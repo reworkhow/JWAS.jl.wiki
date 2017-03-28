@@ -1,3 +1,5 @@
+### multi-trait BayesC using pine data
+
 ```julia
 using JWAS,DataFrames
 
