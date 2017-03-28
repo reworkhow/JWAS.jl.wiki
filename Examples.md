@@ -2,7 +2,7 @@
   * [multi-trait BayesC using pine data](#MTBayesC)
   * [heritability and genetic correlation](#h2)
 
-#### multi-trait BayesC using pine data
+### multi-trait BayesC using pine data
 <div id="MTBayesC" />
 
 ```julia
@@ -32,7 +32,7 @@ using JLD
 save("pine_2t_BayesCC_noCV.jld", "out", out)
 ```
 
-#### heritability and genetic correlation
+### heritability and genetic correlation
 <div id="h2" />
 
 
