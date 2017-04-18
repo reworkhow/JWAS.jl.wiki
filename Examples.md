@@ -2,7 +2,7 @@
   * [multi-trait BayesC using pine data](#MTBayesC)
   * [heritability and genetic correlation](#h2)
   * [test the effect of degree of freedom](#df)
-  * [timing]
+  * [timing](#)
 
 ### multi-trait BayesC using pine data
 <div id="MTBayesC" />
@@ -90,7 +90,7 @@ Pi=Dict([1.0; 1.0]=>(1-π1)^2,[1.0; 0.0]=>(1-π1)*π1,[0.0; 1.0]=>(1-π1)*π1,[0
 output_samples_frequency=500);
 ```
 
-####computing time is linear in the number of traits
+#### computing time is linear in the number of traits
 ```julia
 tic()
 out=runMCMC(chain_length,mme,data,Pi2,outFreq=5000,thin=5000);
