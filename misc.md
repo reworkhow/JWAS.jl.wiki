@@ -1,9 +1,9 @@
-use of `openblas` in julia
+The following functions will use `openblas` in julia to enable parallel computing:
 
 1. matrix * matrix  (`*`)
 
 2. matrix * vector  (`*`)
 
-dot
+3. dot (`dot()`)
 
-*
+* The maximum number of cores `openblas` allows is #.
