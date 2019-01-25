@@ -7,3 +7,4 @@ The following functions will use `openblas` in julia to enable parallel computin
 3. dot (`dot()`)
 
 * The maximum number of cores `openblas` allows is #.
+* distributed for loop
