@@ -24,6 +24,12 @@ Progress:
  
     Xa = UpperTriangular(BB)
 
+5. speed up deriving max eigenvalue by BLAS:
+   
+   tmp = muX'muX
+
+   LAPACK.syev!('N', 'U', tmp)[end]
+
 ###
 Remind:
 
