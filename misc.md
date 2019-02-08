@@ -54,6 +54,6 @@ Ideas on paper:
 
 2. Correct typo in paper.
 
-3. Use BLAS function to get max eigenvalue and do cholesky decomposition.
+3. can also use BLAS function to get max eigenvalue and do cholesky decomposition. (In paper, you mentioned GPU to speed up.)
 
 
