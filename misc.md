@@ -50,6 +50,8 @@ The following functions will use `openblas` in julia to enable parallel computin
 
 6. test BLAS on windows(IIBLMM_BLAS.jl).
    
+   `BLAS.vendor()` -> openblas64
+   
    set_num_threads(1) : 60s
 
    set_num_threads(2) : 57s
@@ -61,6 +63,8 @@ The following functions will use `openblas` in julia to enable parallel computin
    set_num_threads(8) : 57s
 
 7. test BLAS on server(farm).
+
+   `BLAS.vendor()` -> 
 
 8. test BLAS on server(Gausi).
 
