@@ -12,7 +12,10 @@ The following functions will use `openblas` in julia to enable parallel computin
 Progress:
 
 1. change `.` to `@.`, speed almost same. 
-2. using BLAS for matrix*vector (1. Xa*[mu;α])
+2. test:
+   Xa*[mu;α]:        when Xa is UpperTriangular Array.
+   BLAS.(Xa*[mu;α]): when Xa is Array.        # <---win!
+3. test:
 
 ###
 Remind:
