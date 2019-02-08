@@ -47,6 +47,9 @@ Progress:
 
    LAPACK.syev!('N', 'U', tmp)[end]
 
+Next step:
+
+1. BLAS is multi-thread function, how to speed up BLAS by setting more threads?
 
 Ideas on paper:
 
