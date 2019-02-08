@@ -12,14 +12,29 @@ The following functions will use `openblas` in julia to enable parallel computin
 Progress:
 
 1. change `.` to `@.`, speed almost same. 
+
 2. test:
 
-   Xa*[mu;α]:        when Xa is UpperTriangular Array.
+   X'y   
+
+   BLAS.gemv('T',X,y) #<-faster
+
+2. test:
+
+   Xa*[mu;α]:                            when Xa is UpperTriangular Array.
 
    BLAS.trmv('U', 'N', 'N', Xa, [mu;α]): where Xa is normal Array.        
    
-   Result: almost same speed
+   Result: same speed (because Julia use BLAS.trmv for UpperTriangular matrix)
+
 3. test:
+   
+   Xa'ya:                            when Xa is UpperTriangular Array.
+   
+   BLAS.trmv('U', 'T', 'N', Xa, ya): where Xa is normal Array
+   
+   Result: same speed (because Julia use BLAS.trmv for UpperTriangular matrix)
+
 4. speed up cholesky decomposition by BLAS:
        
     LAPACK.potrf!('U', BB)
