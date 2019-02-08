@@ -40,7 +40,3 @@ Ideas on paper:
 3. Use BLAS function to get max eigenvalue and do cholesky decomposition.
 
 
-###
-Remind:
-
-The vector version is in: 1.ODA IIBLMM.jl
