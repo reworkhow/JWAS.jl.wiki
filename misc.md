@@ -50,7 +50,7 @@ Progress:
 
 Ideas on paper:
 
-1. Xa is UpperTriangular matrix. So we can use BLAS function to achieve super fast speed.
+1. Xa is UpperTriangular matrix. So we can use BLAS function to achieve faster speed than normal matrix. In fact, Julia will use BLAS if input matrix is UpperTriangular.
 
 2. Correct typo in paper.
 
