@@ -66,16 +66,19 @@ The following functions will use `openblas` in julia to enable parallel computin
 
 **Next step:**
 
-1. BLAS is multi-thread function, how to speed up BLAS by setting more threads?
-In windows, setting different BLAS threads seems have no difference. This may be the problem of my laptop. I need to test in server.(try both gausi and farm server)
+1. BLAS is multi-thread function, how to speed up BLAS by setting more threads? 
+
+    In windows, setting different BLAS threads seems have no difference. This may be the problem of my laptop. I need to test in server.(try both gausi and farm server)
 
 **Ideas on paper:**
 
 1. Xa is UpperTriangular matrix. So we can use BLAS function to achieve faster speed than normal matrix. In fact, Julia will use BLAS if input matrix is UpperTriangular.
 
-If type of Xa is normal matrix, time:     93s
-If type of Xa is UpperTriangular, time:   58s
-If type of Xa is normal matrix+BLAS, time:57s
+    If type of Xa is normal matrix, time:     93s  
+
+    If type of Xa is UpperTriangular, time:   58s  
+
+    If type of Xa is normal matrix+BLAS, time:57s  
 
 2. Correct typo in paper.
 
