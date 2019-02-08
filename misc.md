@@ -16,7 +16,9 @@ Progress:
 
    Xa*[mu;α]:        when Xa is UpperTriangular Array.
 
-   BLAS.(Xa*[mu;α]): when Xa is Array.        # <---win!
+   BLAS.trmv('U', 'N', 'N', Xa, [mu;α]): where Xa is normal Array.        
+   
+   Result: almost same speed
 3. test:
 4. speed up cholesky decomposition by BLAS:
        
