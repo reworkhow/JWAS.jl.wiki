@@ -51,6 +51,7 @@ The following functions will use `openblas` in julia to enable parallel computin
 **Next step:**
 
 1. BLAS is multi-thread function, how to speed up BLAS by setting more threads?
+In windows, setting different BLAS threads seems have no difference. This may be the problem of my laptop. I need to test in server.(try both gausi and farm server)
 
 **Ideas on paper:**
 
