@@ -64,4 +64,12 @@ If type of Xa is normal matrix+BLAS, time:57s
 
 3. can also use BLAS function to get max eigenvalue and do cholesky decomposition. (In paper, you only mentioned GPU to speed up.)
 
+**BLAS:**
+
+1.8  Q Is number of thread limited?
+
+     A Basically, there is no limitation about number of threads. You
+       can specify number of threads as many as you want, but larger
+       number of threads will consume extra resource. I recommend you to
+       specify minimum number of threads.
 
