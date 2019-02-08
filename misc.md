@@ -48,6 +48,18 @@ The following functions will use `openblas` in julia to enable parallel computin
 
    LAPACK.syev!('N', 'U', tmp)[end]
 
+6. test BLAS on windows(IIBLMM_BLAS.jl).
+   
+   set_num_threads(1) : 60s
+
+   set_num_threads(2) : 57s
+
+   set_num_threads(3) : 57s
+
+   set_num_threads(4) : 62s
+
+   set_num_threads(8) : 57s
+
 **Next step:**
 
 1. BLAS is multi-thread function, how to speed up BLAS by setting more threads?
