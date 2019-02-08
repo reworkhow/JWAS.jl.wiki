@@ -30,6 +30,16 @@ Progress:
 
    LAPACK.syev!('N', 'U', tmp)[end]
 
+
+Ideas on paper:
+
+1. Xa is UpperTriangular matrix. So we can use BLAS function to achieve super fast speed.
+
+2. Correct typo in paper.
+
+3. Use BLAS function to get max eigenvalue and do cholesky decomposition.
+
+
 ###
 Remind:
 
