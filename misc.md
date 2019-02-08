@@ -18,7 +18,9 @@ Progress:
 
    BLAS.(Xa*[mu;α]): when Xa is Array.        # <---win!
 3. test:
-
+4. speed up cholesky decomposition by BLAS:
+       
+    LAPACK.potrf!('U', BB)
 
 ###
 Remind:
