@@ -13,6 +13,7 @@ Progress:
 
 1. change `.` to `@.`, speed almost same. 
 2. test:
+
    Xa*[mu;α]:        when Xa is UpperTriangular Array.
 
    BLAS.(Xa*[mu;α]): when Xa is Array.        # <---win!
