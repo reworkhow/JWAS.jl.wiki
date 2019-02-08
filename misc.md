@@ -9,7 +9,7 @@ The following functions will use `openblas` in julia to enable parallel computin
 * The maximum number of cores `openblas` allows is #.
 * distributed for loop
 
-Progress:
+**Progress:**
 
 1. change `.` to `@.`, speed almost same. 
 
@@ -47,11 +47,11 @@ Progress:
 
    LAPACK.syev!('N', 'U', tmp)[end]
 
-Next step:
+**Next step:**
 
 1. BLAS is multi-thread function, how to speed up BLAS by setting more threads?
 
-Ideas on paper:
+**Ideas on paper:**
 
 1. Xa is UpperTriangular matrix. So we can use BLAS function to achieve faster speed than normal matrix. In fact, Julia will use BLAS if input matrix is UpperTriangular.
 
