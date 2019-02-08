@@ -60,6 +60,10 @@ The following functions will use `openblas` in julia to enable parallel computin
 
    set_num_threads(8) : 57s
 
+7. test BLAS on server(farm).
+
+8. test BLAS on server(Gausi).
+
 **Next step:**
 
 1. BLAS is multi-thread function, how to speed up BLAS by setting more threads?
