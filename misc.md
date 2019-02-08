@@ -9,6 +9,10 @@ The following functions will use `openblas` in julia to enable parallel computin
 * The maximum number of cores `openblas` allows is #.
 * distributed for loop
 
+Progress:
+
+1. change `.` to `@.`, speed almost same. 
+2. using BLAS for matrix*vector (1. Xa*[mu;α])
 
 ###
 Remind:
