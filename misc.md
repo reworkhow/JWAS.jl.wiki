@@ -21,6 +21,8 @@ Progress:
 4. speed up cholesky decomposition by BLAS:
        
     LAPACK.potrf!('U', BB)
+ 
+    Xa = UpperTriangular(BB)
 
 ###
 Remind:
