@@ -52,6 +52,10 @@ Ideas on paper:
 
 1. Xa is UpperTriangular matrix. So we can use BLAS function to achieve faster speed than normal matrix. In fact, Julia will use BLAS if input matrix is UpperTriangular.
 
+If type of Xa is normal matrix, time:     93s
+If type of Xa is UpperTriangular, time:   58s
+If type of Xa is normal matrix+BLAS, time:57s
+
 2. Correct typo in paper.
 
 3. can also use BLAS function to get max eigenvalue and do cholesky decomposition. (In paper, you only mentioned GPU to speed up.)
