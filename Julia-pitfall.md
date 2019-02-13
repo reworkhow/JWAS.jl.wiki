@@ -9,3 +9,49 @@
     If `oldAlpha-α[j]` is a zero vector, `BLAS` will return zero vector directly. If `oldAlpha-α[j]` and `x` are not zero vectors, `BLAS` will continue to calculate.   
 
     In conclusion: **when testing speed, please check whether there exists zero vector/matrix**.
+
+
+
+
+
+
+
+
+Extra pitfall from Tianjing:
+
+1. I found this pitfall when I changed `BLAS` function to normal function. In helper function, the `BLAS` changes `ycorr` in global scope, but `+=` changes `ycorr` only in function scope. So, we have to return `ycorr` in helper function.
+   
+    * BLAS version:
+    ```{r}
+    function helper(ycorr)
+       BLAS.axpy!(a,x,ycorr)
+    end
+
+    function f()
+        helper(ycorr)
+    end
+    ```
+
+    * Normal version  #WRONG!
+    ```{r}
+    function helper(ycorr)
+       ycorr += a*x
+    end
+
+    function f()
+        helper(ycorr)
+    end
+    ```
+    
+    * Right version
+    ```{r}
+    function helper(ycorr)
+       ycorr += a*x
+       return ycorr 
+    end
+
+    function f()
+        ycorr = helper(ycorr)
+    end
+    ```
+
