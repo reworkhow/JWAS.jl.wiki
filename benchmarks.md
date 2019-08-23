@@ -9,9 +9,9 @@ DataFrames  v0.19.2
 CSV         v0.5.11  
 
 
-| n(#row) | p(#column) |                 readtable(header=false)                 |                 CSV.read(header=false)                 |                     CSV.read(header=true)                    |
-|:-------:|:----------:|:-------------------------------------------------------:|:------------------------------------------------------:|:------------------------------------------------------------:|
-|  21316  |    45613   | **582**s (3.83 G allocations: 107.298 GiB, 5.32% gc time)   | **69**s (18.39 M allocations: 903.549 MiB, 0.72% gc time)  | **3763** seconds (2.09 G allocations: 94.273 GiB, 0.24% gc time) |
-|  42632  |    45613   | **1221**s (7.72 G allocations: 215.153 GiB, 3.86% gc time)  | **128**s (18.40 M allocations: 905.178 MiB, 0.39% gc time) | **3829** seconds (2.09 G allocations: 94.273 GiB, 0.24% gc time) |
-|  63948  |    45613   | **1879**s (11.61 G allocations: 331.119 GiB, 3.80% gc time) | **206**s (18.40 M allocations: 905.178 MiB, 0.24% gc time) | **3892** seconds (2.09 G allocations: 94.273 GiB, 0.23% gc time) |
-|         |            |                                                         |                                                        |                                                              |
+| n(#row) | p(#column) |                 readtable(header=false)                 |                 CSV.read(header=false)                 | CSV.read(header=false,skipto=2)                        |                     CSV.read(header=true)                    |
+|:-------:|:----------:|:-------------------------------------------------------:|:------------------------------------------------------:|--------------------------------------------------------|:------------------------------------------------------------:|
+|  21316  |    45613   | 582s (3.83 G allocations: 107.298 GiB, 5.32% gc time)   | 69s (18.39 M allocations: 903.549 MiB, 0.72% gc time)  | 75s (18.49 M allocations: 909.132 MiB, 0.67% gc time)  | 3763 seconds (2.09 G allocations: 94.273 GiB, 0.24% gc time) |
+|  42632  |    45613   | 1221s (7.72 G allocations: 215.153 GiB, 3.86% gc time)  | 128s (18.40 M allocations: 905.178 MiB, 0.39% gc time) | 131s (18.49 M allocations: 909.132 MiB, 0.40% gc time) | 3829 seconds (2.09 G allocations: 94.273 GiB, 0.24% gc time) |
+|  63948  |    45613   | 1879s (11.61 G allocations: 331.119 GiB, 3.80% gc time) | 206s (18.40 M allocations: 905.178 MiB, 0.24% gc time) | 197s (18.49 M allocations: 909.132 MiB, 0.25% gc time) | 3892 seconds (2.09 G allocations: 94.273 GiB, 0.23% gc time) |
+|         |            |                                                         |                                                        |                                                        |                                                              |
