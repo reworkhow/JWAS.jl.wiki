@@ -3,3 +3,15 @@
 * Writing a row vector (Float64) of length 50_000 to a text file 50_000 times takes 10~20 minutes. In terms of JWAS, this is speeded up by saving only 1000 MCMC samples.
 
 # read large genotype files
+
+Julia       v1.2.0  
+DataFrames  v0.19.2  
+CSV         v0.5.11  
+
+
+| n(#row) | p(#column) |                 readtable(header=false)                 |                 CSV.read(header=false)                 |                     CSV.read(header=true)                    |
+|:-------:|:----------:|:-------------------------------------------------------:|:------------------------------------------------------:|:------------------------------------------------------------:|
+|  21316  |    45613   | 582s (3.83 G allocations: 107.298 GiB, 5.32% gc time)   | 69s (18.39 M allocations: 903.549 MiB, 0.72% gc time)  | 3763 seconds (2.09 G allocations: 94.273 GiB, 0.24% gc time) |
+|  42632  |    45613   | 1221s (7.72 G allocations: 215.153 GiB, 3.86% gc time)  | 128s (18.40 M allocations: 905.178 MiB, 0.39% gc time) | 3829 seconds (2.09 G allocations: 94.273 GiB, 0.24% gc time) |
+|  63948  |    45613   | 1879s (11.61 G allocations: 331.119 GiB, 3.80% gc time) | 206s (18.40 M allocations: 905.178 MiB, 0.24% gc time) | 3892 seconds (2.09 G allocations: 94.273 GiB, 0.23% gc time) |
+|         |            |                                                         |                                                        |                                                              |
