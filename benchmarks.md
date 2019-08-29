@@ -14,6 +14,7 @@ CSV         v0.5.11
 |    2n   |      p     | 1221s (7.72 G allocations: 215.153 GiB, 3.86% gc time)  | 128s (18.40 M allocations: 905.178 MiB, 0.39% gc time) | 131s (18.49 M allocations: 909.132 MiB, 0.40% gc time) | 3829s (2.09 G allocations: 94.273 GiB, 0.24% gc time) | 357s (18.84 M allocations: 924.486 MiB, 0.14% gc time)                  | 359s (18.83 M allocations: 923.961 MiB, 0.14% gc time) | 135s (18.50 M allocations: 909.606 MiB, 0.40% gc time) |
 |    3n   |      p     | 1879s (11.61 G allocations: 331.119 GiB, 3.80% gc time) | 206s (18.40 M allocations: 905.178 MiB, 0.24% gc time) | 197s (18.49 M allocations: 909.132 MiB, 0.25% gc time) | 3892s (2.09 G allocations: 94.273 GiB, 0.23% gc time) | 569s (18.84 M allocations: 924.486 MiB, 0.09% gc time)                  | 565s (18.83 M allocations: 923.961 MiB, 0.09% gc time) | 192s (18.50 M allocations: 909.606 MiB, 0.27% gc time) |
 
+*when header = true, CSV.read is very slow.
 * code to read alarge genotype file with a header
 ```julia
 df        = CSV.read("data.txt",header=false,skipto=2)
