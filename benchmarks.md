@@ -17,10 +17,10 @@ CSV         v0.5.11
 * when header = true, CSV.read is very slow.
 * code to read a large genotype file with a header #iMac,n=21316,p=45613
 ```julia
-df        = CSV.read("data.txt",header=false,skipto=2) #35s
-obsID     = map(string,df[!,1])                        #-
-genotypes = map(Float64,convert(Matrix,df[!,2:end]))   #8s
-myfile    = open("data.txt")
-markerID  = split(readline(myfile),[',','\n'],keepempty=false)[2:end] #0.015
-close(myfile)
+df        = CSV.read("data.txt",header=false,skipto=2)                #35s
+obsID     = map(string,df[!,1])                                       #-
+genotypes = map(Float64,convert(Matrix,df[!,2:end]))                  #8s
+myfile    = open("data.txt")                                          #-
+markerID  = split(readline(myfile),[',','\n'],keepempty=false)[2:end] #0.015s
+close(myfile)                                                         #-
 ```
