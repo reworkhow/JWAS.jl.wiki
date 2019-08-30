@@ -15,9 +15,12 @@ CSV         v0.5.11
 |    3n   |      p     | 1879s (11.61 G allocations: 331.119 GiB, 3.80% gc time) | 206s (18.40 M allocations: 905.178 MiB, 0.24% gc time) | 197s (18.49 M allocations: 909.132 MiB, 0.25% gc time) | 3892s (2.09 G allocations: 94.273 GiB, 0.23% gc time) | 569s (18.84 M allocations: 924.486 MiB, 0.09% gc time)                  | 565s (18.83 M allocations: 923.961 MiB, 0.09% gc time) | 192s (18.50 M allocations: 909.606 MiB, 0.27% gc time) |
 
 *when header = true, CSV.read is very slow.
-* code to read alarge genotype file with a header
+* code to read alarge genotype file with a header #iMac,n=21316,p=45613
 ```julia
-df        = CSV.read("data.txt",header=false,skipto=2)
-obsID     = map(string,df[!,1])
-genotypes = map(Float64,convert(Matrix,df[!,2:end]))
+df        = CSV.read("data.txt",header=false,skipto=2) #35s
+obsID     = map(string,df[!,1])                        #-
+genotypes = map(Float64,convert(Matrix,df[!,2:end]))   #8s
+myfile    = open("data.txt")
+markerID  = split(readline(myfile),[',','\n'],keepempty=false)[2:end] #0.015
+close(myfile)
 ```
