@@ -6,8 +6,8 @@
 
 Julia       v1.2.0  
 DataFrames  v0.19.2  
-CSV         v0.5.11 
-data        no header, 1st column is 0,1,2 or "0","1","2", all others are 0,1,2 
+CSV         v0.5.11  
+DATA        no header, 1st column is 0,1,2 or "0","1","2", all others are 0,1,2 
 
 | n(#row) | p(#column) |                 readtable(header=false)                 |                 CSV.read(header=false)                 | CSV.read(header=false, skipto=2)                       |                 CSV.read(header=true)                 | CSV.read(types=etv, header=false) (1st col::String, other col::Float64) | CSV.read(types=etv, header=false) (all col::Float64)   | CSV.read(header=false)  1st col in raw data is String  |CSV.read(types=etv, header=false) (all col::Int64) | CSV.read(types=etv, header=false) (1st col::String, other col::Int64)|
 |:-------:|:----------:|:-------------------------------------------------------:|:------------------------------------------------------:|--------------------------------------------------------|:-----------------------------------------------------:|-------------------------------------------------------------------------|--------------------------------------------------------|--------------------------------------------------------|--|--|
