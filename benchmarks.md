@@ -6,7 +6,8 @@
 
 Julia       v1.2.0  
 DataFrames  v0.19.2  
-CSV         v0.5.11  
+CSV         v0.5.11 
+data        no header, 1st column is 0,1,2 or "0","1","2", all others are 0,1,2 
 
 | n(#row) | p(#column) |                 readtable(header=false)                 |                 CSV.read(header=false)                 | CSV.read(header=false, skipto=2)                       |                 CSV.read(header=true)                 | CSV.read(types=etv, header=false) (1st col::String, other col::Float64) | CSV.read(types=etv, header=false) (all col::Float64)   | CSV.read(header=false)  1st col in raw data is String  |CSV.read(types=etv, header=false) (all col::Int64) | CSV.read(types=etv, header=false) (1st col::String, other col::Int64)|
 |:-------:|:----------:|:-------------------------------------------------------:|:------------------------------------------------------:|--------------------------------------------------------|:-----------------------------------------------------:|-------------------------------------------------------------------------|--------------------------------------------------------|--------------------------------------------------------|--|--|
@@ -27,15 +28,3 @@ myfile    = open("data.txt")                                          #-
 markerID  = split(readline(myfile),[',','\n'],keepempty=false)[2:end] #0.015s
 close(myfile)                                                         #-
 ```
-
-
-Read Aviagena data:
-
-| n(#row) | p(#column) | CSV.read(header=false)                                                |
-|---------|------------|-----------------------------------------------------------------------|
-| n=21316 | p=43295    | 218.973878 seconds (18.50 M allocations: 904.753 MiB, 0.24% gc time)  |
-| 2n      | p          | 405.540591 seconds (18.50 M allocations: 904.753 MiB, 0.12% gc time)  |
-| 3n      | p          | 650.095239 seconds (18.50 M allocations: 904.753 MiB, 0.08% gc time)  |
-| 4n      | p          | 893.265366 seconds (18.50 M allocations: 904.753 MiB, 0.06% gc time)  |
-| 5n      | p          | 1030.456423 seconds (18.50 M allocations: 904.536 MiB, 0.05% gc time) |
-
