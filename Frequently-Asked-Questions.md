@@ -1,4 +1,9 @@
 * About Julia
+  * How do I save variables in Julia and load those again for another analysis (similar to  .RData files in R to store objects)?
+    * JLD.jl is flexible to save arbitrary Julia variables. 
+      * using JLD; save("/tmp/myfile.jld", "model", model, "ped", pedigree)
+    * Feather
+      * R
 * About Bayesian Methods
   * Does thinning matter?
     * [Thinning to reduce autocorrelation: Rarely useful!](http://doingbayesiandataanalysis.blogspot.com/2011/11/thinning-to-reduce-autocorrelation.html)
