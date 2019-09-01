@@ -28,3 +28,5 @@ myfile    = open("data.txt")                                          #-
 markerID  = split(readline(myfile),[',','\n'],keepempty=false)[2:end] #0.015s
 close(myfile)                                                         #-
 ```
+
+* Predefined types to be Int32/Float32 will still have type Float64/Int64. (predefine by `CSV.read(types=etv)`)
