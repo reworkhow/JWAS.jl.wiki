@@ -30,3 +30,37 @@ close(myfile)                                                         #-
 ```
 
 * Predefined types to be Int32/Float32 will still have type Float64/Int64. (predefine by `CSV.read(types=etv)`)
+
+# JWAS
+
+```julia
+using DataFrames
+```
+
+
+```julia
+n=50_000
+p=50_000
+phenotypes = DataFrame(ID=1:n,y=randn(n));
+genotypes = rand([0.0,1.0,2.0],n,p);
+```
+
+
+```julia
+using JWAS
+model_equation1  ="y = intercept";
+R      = 1.0
+model1 = build_model(model_equation1,R);
+
+G3 =1.0
+add_genotypes(model1,genotypes,G3);
+
+@time out1=runMCMC(model1,phenotypes,methods="BayesC",estimatePi=true,chain_length=1000);
+```
+
+224.817208 seconds (112.36 M allocations: 43.268 GiB, 2.24% gc time)
+
+```julia
+227/100*50_000/3600
+```
+31.52777777777778 #hours
