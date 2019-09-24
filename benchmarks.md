@@ -1,6 +1,6 @@
 # write to a file
 
-* Writing a row vector (Float64) of length 50_000 to a text file 50_000 times takes 10~20 minutes. In terms of JWAS, this is speeded up by saving only 1000 MCMC samples.
+* Writing a row vector (Float64) of length 50_000 to a text file 50_000 times takes 10~20 minutes. In terms of JWAS, this is speeded up by saving only 1000 MCMC samples (iMac).
 
 # read large genotype files
 
@@ -32,7 +32,7 @@ close(myfile)                                                         #-
 * Predefined types to be Int32/Float32 will still have type Float64/Int64. (predefine by `CSV.read(types=etv)`)
 
 # JWAS
-
+(iMac)
 ```julia
 using DataFrames
 ```
@@ -64,3 +64,14 @@ add_genotypes(model1,genotypes,G3);
 227/100*50_000/3600
 ```
 31.52777777777778 #hours
+
+
+> **iMac**:
+Julia Version 1.2.0
+Commit c6da87ff4b (2019-08-20 00:03 UTC)
+Platform Info:
+  OS: macOS (x86_64-apple-darwin18.6.0)
+  CPU: Intel(R) Core(TM) i7-7700K CPU @ 4.20GHz
+  WORD_SIZE: 64
+  LIBM: libopenlibm
+  LLVM: libLLVM-6.0.1 (ORCJIT, skylake)
