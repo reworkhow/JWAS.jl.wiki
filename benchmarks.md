@@ -1,8 +1,8 @@
-# write to a file
+### write to a file
 
 * Writing a row vector (Float64) of length 50_000 to a text file 50_000 times takes 10~20 minutes. In terms of JWAS, this is speeded up by saving only 1000 MCMC samples (iMac).
 
-# read large genotype files
+### read large genotype files
 
 Julia       v1.2.0  
 DataFrames  v0.19.2  
@@ -31,7 +31,7 @@ close(myfile)                                                         #-
 
 * Predefined types to be Int32/Float32 will still have type Float64/Int64. (predefine by `CSV.read(types=etv)`)
 
-# JWAS
+### run JWAS
 (iMac)
 ```julia
 using DataFrames
@@ -66,7 +66,7 @@ add_genotypes(model1,genotypes,G3);
 31.52777777777778 #hours
 
 
-> **iMac**:
+> on **iMac**:
 Julia Version 1.2.0
 Commit c6da87ff4b (2019-08-20 00:03 UTC)
 Platform Info:
@@ -75,3 +75,19 @@ Platform Info:
   WORD_SIZE: 64
   LIBM: libopenlibm
   LLVM: libLLVM-6.0.1 (ORCJIT, skylake)
+
+### Memory efficiency
+* number of markers = 100, number of individuals = 204000 (number of genotyoed ind 1000)
+```
+@time Mn = -Aing*Mg         #154Mb  #size of Mn is about 161Mb
+@time Mn = Ainn\(-Aing*Mg)  #870Mb  #size of Mn is about 161Mb #8X more allocation 
+                                    #(here the allocation seems to be a one-time memory use, which may cause 
+                                    #memory problem (crach). This is different from for loops. In for loops, you 
+                                    #may see allocation larger than 
+                                    #maximum computer memory, but it is ok because of in-time garbage collection.
+@time M2 = [Mn;Mg];         #~155Mb
+#0.193736 seconds (313.37 k allocations: 170.114 MiB, 14.16% gc time)
+#2.456383 seconds (4.86 M allocations: 1.096 GiB, 20.73% gc time)
+#0.191316 seconds (153.87 k allocations: 163.735 MiB, 3.10% gc time)
+```
+This memory problem is fixed by Ainn\(-Aing*Mg[:,blocki]) for blocks
