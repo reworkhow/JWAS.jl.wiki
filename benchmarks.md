@@ -65,7 +65,7 @@ add_genotypes(model1,genotypes,G3);
 ```
 31.52777777777778 #hours
 
-```
+```julia
 using LinearAlgebra
 model_equation1  ="y1 = intercept
                    y2 = intercept
