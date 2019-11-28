@@ -65,7 +65,24 @@ add_genotypes(model1,genotypes,G3);
 ```
 31.52777777777778 #hours
 
+```
+using LinearAlgebra
+model_equation1  ="y1 = intercept
+                   y2 = intercept
+                   y3 = intercept";
+R      = Matrix{Float64}(I, 3, 3)  
+model1 = build_model(model_equation1,R);
 
+G3 =  Matrix{Float64}(I, 3, 3)  
+add_genotypes(model1,genotypes,G3);
+@time out1=runMCMC(model1,phenotypes,methods="BayesC",estimatePi=true,chain_length=10000);
+```
+25378.676536 seconds (33.85 G allocations: 3.205 TiB, 2.18% gc time)
+
+```
+25378*5/3600
+```
+35 hours
 > on **iMac**:
 Julia Version 1.2.0
 Commit c6da87ff4b (2019-08-20 00:03 UTC)
