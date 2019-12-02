@@ -55,15 +55,15 @@ model1 = build_model(model_equation1,R);
 G3 =1.0
 add_genotypes(model1,genotypes,G3);
 
-@time out1=runMCMC(model1,phenotypes,methods="BayesC",estimatePi=true,chain_length=1000);
+@time out1=runMCMC(model1,phenotypes,methods="BayesC",estimatePi=true,chain_length=10000);
 ```
 
-224.817208 seconds (112.36 M allocations: 43.268 GiB, 2.24% gc time)
+10110.098186 seconds (283.69 M allocations: 85.364 GiB, 0.09% gc time)
 
 ```julia
-227/100*50_000/3600
+10110*5/60/60*5
 ```
-31.52777777777778 #hours
+14 #hours
 
 ```julia
 using LinearAlgebra
