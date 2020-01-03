@@ -6,3 +6,6 @@ Track Traffic to Github repository
 
 Modify source code and use the changes without restarting Julia
 * Revise.jl
+
+The notebook for reproducible research
+* https://nextjournal.com
