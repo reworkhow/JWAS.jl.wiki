@@ -61,7 +61,7 @@ add_genotypes(model1,genotypes,G3);
 10110.098186 seconds (283.69 M allocations: 85.364 GiB, 0.09% gc time)
 
 ```julia
-10110*5/60/60*5
+10110*5/60/60
 ```
 14 #hours
 
