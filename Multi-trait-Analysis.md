@@ -1,0 +1,31 @@
+#### Examples
+  * [multi-trait analysis](#MTBayesC)
+  * [timing](#)
+
+### multi-trait analysis
+<div id="MTBayesC" />
+
+```julia
+using JWAS, DataFrames, CSV
+
+phenotypes   = CSV.read("phenotype.csv",delim = ',',header=true,missingstrings=["NA"]);
+geno         = get_genotypes(model,M,G);#df=4,G_is_marker_variance=false 
+
+model_equations = "y1 = intercept + geno
+                   y2 = intercept + geno";
+model           = build_model(model_equations);
+
+
+@time out=runMCMC(model,data,chain_length=50_000);
+
+##save variables
+using JLD
+save("results.jld", "out", out)
+```
+
+#### computing time is almost linear in the number of traits
+```julia
+tic()
+out=runMCMC(model,data,Pi2);
+toc()
+```
