@@ -1,9 +1,9 @@
 #### Examples
-  * [multi-trait analysis](#MTBayesC)
-  * [timing](#)
+  * [multi-trait analysis](#MTBayes)
+  * [timing](#timing)
 
 ### multi-trait analysis
-<div id="MTBayesC" />
+<div id="MTBayes" />
 
 ```julia
 using JWAS, DataFrames, CSV
@@ -24,6 +24,9 @@ save("results.jld", "out", out)
 ```
 
 #### computing time is almost linear in the number of traits
+<div id="timing" />
+
+
 ```julia
 tic()
 out=runMCMC(model,data,Pi2);
