@@ -4,13 +4,13 @@
 
 # Examples
 	
- [Multiple Trait Analysis](Multiple Trait Analysis)
+ [Multiple Trait Analysis](Multiple-Trait-Analysis)
 
- [Cross Validation](Cross Validation)	
+ [Cross Validation](Cross-Validation)	
 
 # FAQ	
 
- [Frequently Asked Questions](Frequently Asked Questions)	
+ [Frequently Asked Questions](Frequently-Asked-Questions)	
 
  [Benchmarks](Benchmarks)	
 
@@ -18,6 +18,6 @@
 
 # Developer	
 
- [Package Development](Package Development)	
+ [Package Development](Package-Development)	
 
- [Julia pitfall](Julia pitfall)
+ [Julia pitfall](Julia-pitfall)
