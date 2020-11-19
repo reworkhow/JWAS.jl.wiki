@@ -5,7 +5,9 @@
 # Examples
 	
  [Multiple Trait Analysis](Multiple-Trait-Analysis)
+
  [Censored Trait Analysis](Censored-Trait-Analysis)
+
  [Cross Validation](Cross-Validation)	
 
 # FAQ	
