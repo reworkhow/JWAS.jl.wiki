@@ -1,7 +1,3 @@
-# Overview
-
- [Home](Home)	
-
 # Examples
 	
  [Multiple Trait Analysis](Multiple-Trait-Analysis)
