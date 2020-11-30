@@ -14,6 +14,8 @@
 
  [Frequently Asked Questions](Frequently-Asked-Questions)	
 
+ [out-of-memory error](`out-of-memory`-error)	
+
  [Benchmarks](Benchmarks)	
 
  [misc](misc)	
