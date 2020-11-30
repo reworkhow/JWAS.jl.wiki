@@ -9,7 +9,7 @@
 using JWAS, DataFrames, CSV
 
 phenotypes   = CSV.read("phenotype.csv",delim = ',',header=true,missingstrings=["NA"]);
-geno         = get_genotypes(model,M,G);#df=4,G_is_marker_variance=false 
+geno         = get_genotypes("genotypes.txt");#df=4,G_is_marker_variance=false 
 
 model_equations = "y1 = intercept + geno
                    y2 = intercept + geno";
