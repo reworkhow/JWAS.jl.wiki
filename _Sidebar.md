@@ -1,7 +1,5 @@
 # Examples
 
- [Notebook Examples](Notebook-Examples)
-
  [Single Trait Analysis](Single-Trait-Analysis)
 
  [Multiple Trait Analysis](Multiple-Trait-Analysis)
