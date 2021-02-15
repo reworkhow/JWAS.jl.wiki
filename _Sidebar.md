@@ -6,7 +6,7 @@
 
  [Multiple Trait Analysis](Multiple-Trait-Analysis)
 
- [Single Step Analysis](Sinle-Step-Analysis)
+ [Single Step Analysis](Single-Step-Analysis)
 
  [Censored Trait Analysis](Censored-Trait-Analysis)
 
