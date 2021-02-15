@@ -20,9 +20,7 @@ first(phenotypes,5)
 
 # Step 3: Build Model Equations
 
-model_equation  ="y1 = intercept + x1 + x2 + x2*x3 + ID + dam + genotypes
-                  y2 = intercept + x1 + x2 + ID + genotypes
-                  y3 = intercept + x1 + ID + genotypes";
+model_equation  ="y1 = intercept + x1 + x2 + x2*x3 + ID + dam + genotypes"
 model = build_model(model_equation);
 
 # Step 4: Set Factors or Covariates
@@ -36,8 +34,8 @@ set_random(model,"ID dam",pedigree);
 out=runMCMC(model,phenotypes);
 
 # Step 7: Check Accuruacy
-results    = innerjoin(out["EBV_y3"], phenotypes, on = :ID) 
-accuruacy  = cor(results[:EBV],results[:bv3])
+results    = innerjoin(out["EBV_y1"], phenotypes, on = :ID) 
+accuruacy  = cor(results[:EBV],results[:bv1])
 ```
 
 ## Univariate Linear Additive Genetic Model
