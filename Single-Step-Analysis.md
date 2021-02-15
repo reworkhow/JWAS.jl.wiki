@@ -43,12 +43,12 @@ accuruacy  = cor(results[:EBV],results[:bv1])
 
 ```julia
 # Step 1: Load packages
-using JWAS,DataFrames,CSV,Statistics
+using JWAS,DataFrames,CSV,Statistics,JWAS.Datasets
 
 # Step 2: Read data 
-phenofile  = "phenotypes.csv"
-pedfile    = "pedigree.csv"
-genofile   = "genotypes.csv"
+phenofile  = dataset("phenotypes.csv")
+pedfile    = dataset("pedigree.csv")
+genofile   = dataset("genotypes.csv")
 phenotypes = CSV.read(phenofile,DataFrame,delim = ',',header=true,missingstrings=["NA"])
 pedigree   = get_pedigree(pedfile,separator=",",header=true);
 genotypes  = get_genotypes(genofile,separator=',',method="BayesC");
