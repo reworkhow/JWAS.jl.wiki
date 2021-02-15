@@ -10,6 +10,8 @@
 
  [Cross Validation](Cross-Validation)	
 
+ [Genome-Wide Association Study](GWAS)	
+
 # FAQ	
 
  [Frequently Asked Questions](Frequently-Asked-Questions)	
