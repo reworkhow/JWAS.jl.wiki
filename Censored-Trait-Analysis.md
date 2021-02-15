@@ -1,4 +1,4 @@
-Censored traits are allowed if the upper bounds are provided in `censored_trait` as an array, and lower bounds are provided as phenotypes. 
+Censored traits are allowed if the upper bounds are provided as an array in the argument `censored_trait`, and lower bounds are provided as responses (phenotypes). 
 
 
 ```julia
@@ -10,14 +10,12 @@ phenotypes = DataFrame( id          = [1:1:36;],
 first(phenotypes,5)
 
 model_equation = "lower_bound = herd + id"
-R   = 100
+model = build_model(model_equation);
 
-model = build_model(model_equation,R);
-
-out1=runMCMC(model,phenotypes,chain_length=100,output_samples_frequency=10,censored_trait=phenotypes[:upper_bound]);
+out1=runMCMC(model,phenotypes,censored_trait=phenotypes[:upper_bound]);
 ```
 
-If you have observations without upper or lower bounds, you can have it in your phenotype file as
+If you have observations without upper or lower bounds, you can have them in your phenotype file as
 ```
 lower_bound, upper_bound
 120,Inf
