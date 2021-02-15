@@ -1,7 +1,11 @@
 ```julia
-using JWAS, CSV, DataFrames, DelimitedFiles, Random, Statistics, Distributions
+using JWAS,JWAS.Datasets,CSV,DataFrames,DelimitedFiles,Random,Statistics,Distributions
 
-phenotypes   = CSV.read("phenotype.csv",DataFrame,delim = ',',header=true,missingstrings=["NA"]);
+phenofile  = dataset("phenotypes.csv")
+pedfile    = dataset("pedigree.csv")
+genofile   = dataset("genotypes.csv")
+
+phenotypes   = CSV.read(phenofile,DataFrame,delim = ',',header=true,missingstrings=["NA"]);
 nind         = size(phenotypes,1)
 
 nfold         = 5
@@ -18,12 +22,18 @@ for i in 1:nfold
     test   = shuffle_index[foldstart:foldend]
     train  = shuffle_index[Not(foldstart:foldend)]
 
-    genotype  = get_genotypes("genotypes.csv", method="BayesC")
-    model     = build_model("y = intercept + genotype")
-    out       = runMCMC(model,phenotypes[train, :]);
+    pedigree  = get_pedigree(pedfile,separator=",",header=true); 
+    genotype  = get_genotypes(genofile, method="BayesC")
 
-    results    = innerjoin(out["EBV_y"], phenotypes, on = :ID) 
-    accuruacy  = cor(results[test,:EBV],results[test,:y])
+    model_equation  ="y1 = intercept + x1 + x2 + x2*x3 + ID + dam + genotypes"
+    model = build_model(model_equation);
+    set_covariate(model,"x1");
+    set_random(model,"x2");
+    set_random(model,"ID dam",pedigree);
+    out    = runMCMC(model,phenotypes[train, :]);
+
+    results    = innerjoin(out["EBV_y1"], phenotypes, on = :ID) 
+    accuruacy  = cor(results[test,:EBV],results[test,:bv1])
     println("Accuruacy: ",accuruacy)
 end
 ```
