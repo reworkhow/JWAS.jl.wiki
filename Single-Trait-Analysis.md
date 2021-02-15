@@ -34,7 +34,7 @@ set_random(model,"ID dam",pedigree);
 out=runMCMC(model,phenotypes);
 
 # Step 7: Check Accuruacy
-results    = innerjoin(out["EBV_y1"], phenotypes, on = :ID) 
+results    = innerjoin(out["EBV_y1"], phenotypes[1:10], on = :ID) 
 accuruacy  = cor(results[:EBV],results[:bv1])
 ```
 
