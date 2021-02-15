@@ -2,6 +2,8 @@
 
  [Notebook Examples](Notebook-Examples)
 
+ [Single Trait Analysis](Single-Trait-Analysis)
+
  [Multiple Trait Analysis](Multiple-Trait-Analysis)
 
  [Censored Trait Analysis](Censored-Trait-Analysis)
