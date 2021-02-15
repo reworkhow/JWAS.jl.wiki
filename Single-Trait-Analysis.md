@@ -31,7 +31,7 @@ set_random(model,"x2");
 set_random(model,"ID dam",pedigree);
 
 # Step 6: Run Analysis
-out=runMCMC(model,phenotypes);
+out=runMCMC(model,phenotypes[1:10]);
 
 # Step 7: Check Accuruacy
 results    = innerjoin(out["EBV_y1"], phenotypes[1:10], on = :ID) 
