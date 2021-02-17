@@ -35,7 +35,7 @@ out=runMCMC(model,phenotypes,single_step_analysis=true,pedigree=pedigree);
 
 # Step 7: Check Accuruacy
 results    = innerjoin(out["EBV_y1"], phenotypes, on = :ID) 
-accuruacy  = cor(results[:EBV],results[:bv1])
+accuruacy  = cor(results[!,:EBV],results[!,:bv1])
 ```
 
 ## Multi-trait Single-step Analysis
@@ -73,7 +73,7 @@ out=runMCMC(model,phenotypes,single_step_analysis=true,pedigree=pedigree);
 
 # Step 7: Check Accuruacy
 results    = innerjoin(out["EBV_y1"], phenotypes, on = :ID) 
-accuruacy  = cor(results[:EBV],results[:bv1])
+accuruacy  = cor(results[!,:EBV],results[!,:bv1])
 ```
 
 To run analysis without genomic data, just remove "genotypes" in the model_equation from the script above.
