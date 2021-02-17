@@ -37,7 +37,7 @@ out=runMCMC(model,phenotypes);
 
 # Step 7: Check Accuruacy
 results    = innerjoin(out["EBV_y3"], phenotypes, on = :ID) 
-accuruacy  = cor(results[:EBV],results[:bv3])
+accuruacy  = cor(results[!,:EBV],results[!,:bv3])
 ```
 
 ## Multivariate Linear Additive Genetic Model
