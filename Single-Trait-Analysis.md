@@ -31,11 +31,11 @@ set_random(model,"x2");
 set_random(model,"ID dam",pedigree);
 
 # Step 6: Run Analysis
-out=runMCMC(model,phenotypes[1:10,:]);
+out=runMCMC(model,phenotypes);
 
 # Step 7: Check Accuruacy
 results    = innerjoin(out["EBV_y1"], phenotypes, on = :ID) 
-accuruacy  = cor(results[:EBV],results[:bv1])
+accuruacy  = cor(results[!,:EBV],results[!,:bv1])
 ```
 
 ## Univariate Linear Additive Genetic Model
