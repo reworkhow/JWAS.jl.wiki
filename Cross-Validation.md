@@ -3,7 +3,7 @@ using JWAS,JWAS.Datasets,CSV,DataFrames,DelimitedFiles,Random,Statistics,Distrib
 
 phenofile  = dataset("phenotypes.csv")
 pedfile    = dataset("pedigree.csv")
-genofile   = dataset("genotypes.csv")
+genofile   = dataset("genotypes0.csv")
 
 phenotypes   = CSV.read(phenofile,DataFrame,delim = ',',header=true,missingstrings=["NA"]);
 nind         = size(phenotypes,1)
@@ -11,7 +11,7 @@ nind         = size(phenotypes,1)
 nfold         = 5
 shuffle_index = shuffle(1:nind)
 foldsize      = floor(Int,nind/nfold )
-
+accuruacy      = zeros(nfold)
 for i in 1:nfold
     foldstart = (i-1)*foldsize+1
     if i == nfold
@@ -23,7 +23,7 @@ for i in 1:nfold
     train  = shuffle_index[Not(foldstart:foldend)]
 
     pedigree  = get_pedigree(pedfile,separator=",",header=true); 
-    genotype  = get_genotypes(genofile, method="BayesC")
+    global genotypes  = get_genotypes(genofile, method="BayesC")
 
     model_equation  ="y1 = intercept + x1 + x2 + x2*x3 + ID + dam + genotypes"
     model = build_model(model_equation);
@@ -33,7 +33,8 @@ for i in 1:nfold
     out    = runMCMC(model,phenotypes[train, :]);
 
     results    = innerjoin(out["EBV_y1"], phenotypes, on = :ID) 
-    accuruacy  = cor(results[test,:EBV],results[test,:bv1])
-    println("Accuruacy: ",accuruacy)
+    accuruacy[i]  = cor(results[test,:EBV],results[test,:bv1])
+    println("Accuruacy: ",accuruacy[i])
 end
+accuruacy
 ```
