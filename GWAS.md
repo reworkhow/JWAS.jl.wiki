@@ -42,14 +42,15 @@ GWAS(marker_effects_file,header=true)
 ```
 **2. Compute the posterior probability of association of the genomic window that explains a large proportion of the total genetic variance.**
 ```julia
-map_file="mapfile.csv"
+map_file=dataset("map.csv")
+marker_effects_file="results/MCMC_samples_marker_effects_genotypes_y1.txt"
 out=GWAS(model,map_file,marker_effects_file,header=true,window_size="1 Mb")
 ```
 **3. Compute the genetic correlation between two correlated traits for each genomic window.**
 ```julia
-map_file             ="mapfile.csv"
-marker_effects_file1 ="results1/MCMC_samples_marker_effects_genotypes_y1.txt"
-marker_effects_file2 ="results1/MCMC_samples_marker_effects_genotypes_y2.txt"
-out=GWAS(model,map_file,marker_effects_file1,marker_effects_file12,header=true,window_size="1 Mb")
+map_file=dataset("map.csv")
+marker_effects_file1 ="results/MCMC_samples_marker_effects_genotypes_y1.txt"
+marker_effects_file2 ="results/MCMC_samples_marker_effects_genotypes_y2.txt"
+out=GWAS(model,map_file,marker_effects_file1,marker_effects_file2,header=true,window_size="1 Mb")
 ```
 
