@@ -75,5 +75,3 @@ out=runMCMC(model,phenotypes,single_step_analysis=true,pedigree=pedigree);
 results    = innerjoin(out["EBV_y1"], phenotypes, on = :ID) 
 accuruacy  = cor(results[!,:EBV],results[!,:bv1])
 ```
-
-To run analysis without genomic data, just remove "genotypes" in the model_equation from the script above.
