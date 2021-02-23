@@ -37,7 +37,7 @@ After running the analysis above, GWAS can be performed as follows.
 **1. Compute the model frequency for each marker (the probability the marker is included in the model).**
 
 ```julia
-marker_effects_file="MCMC_samples_marker_effects_y1.txt"
+marker_effects_file="results/MCMC_samples_marker_effects_genotypes_y1.txt"
 GWAS(marker_effects_file,header=true)
 ```
 **2. Compute the posterior probability of association of the genomic window that explains a large proportion of the total genetic variance.**
@@ -48,8 +48,8 @@ out=GWAS(model,map_file,marker_effects_file,header=true,window_size="1 Mb")
 **3. Compute the genetic correlation between two correlated traits for each genomic window.**
 ```julia
 map_file             ="mapfile.csv"
-marker_effects_file1 ="MCMC_samples_marker_effects_y1.txt"
-marker_effects_file2 ="MCMC_samples_marker_effects_y2.txt"
+marker_effects_file1 ="results1/MCMC_samples_marker_effects_genotypes_y1.txt"
+marker_effects_file2 ="results1/MCMC_samples_marker_effects_genotypes_y2.txt"
 out=GWAS(model,map_file,marker_effects_file1,marker_effects_file12,header=true,window_size="1 Mb")
 ```
 
