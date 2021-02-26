@@ -12,7 +12,7 @@
 
 Below we will convert a continuous trait "y1" to a categorical trait by setting phenotypic values below -1.7 as category "1", values between -1.7 and 0.0 as category "2", and values larger than 0.0 as category "3". This is used to demonstrate categorical trait analysis using JWAS.
 
-```
+```julia
 using JWAS,DataFrames,CSV,Statistics,JWAS.Datasets
 
 phenofile  = dataset("phenotypes.csv")
