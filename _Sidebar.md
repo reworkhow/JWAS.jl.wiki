@@ -6,6 +6,8 @@
 
  [Single Step Analysis](Single-Step-Analysis)
 
+ [Categorical Trait Analysis](Categorical-Trait-Analysis)
+
  [Censored Trait Analysis](Censored-Trait-Analysis)
 
  [Cross Validation](Cross-Validation)	
