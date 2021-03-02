@@ -26,6 +26,7 @@ set_random(model,"x2");
 
 # Step 6: Solve Mixed Model Equations
 out=solve(model,phenotypes);
+describe(model)
 
 # Following values are returned and saved in "out"
 # out[1]     (1) names ;
@@ -61,6 +62,7 @@ set_random(model,"ID dam",pedigree);
 
 # Step 6: Solve Mixed Model Equations
 out=solve(model,phenotypes);
+describe(model)
 
 # Following values are returned and saved in "out"
 # out[1]     (1) names ;
