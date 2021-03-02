@@ -14,6 +14,8 @@
 
  [Genome Wide Association Study](GWAS)	
 
+ [Description of Mixed Effects Model](Description-of-Mixed-Effects-Model)
+
 # FAQ	
 
  [Frequently Asked Questions](Frequently-Asked-Questions)	
