@@ -24,6 +24,6 @@ model = build_model(model_equation,num_latent_traits=5,nonlinear_function="Neura
 out=runMCMC(model,phenotypes);
 
 # Step 7: Check Accuruacy
-results    = innerjoin(out["EBV_y1"], phenotypes, on = :ID) 
+results    = innerjoin(out["EBV_NonLinear"], phenotypes, on = :ID) 
 accuruacy  = cor(results[!,:EBV],results[!,:bv1])
 ```
