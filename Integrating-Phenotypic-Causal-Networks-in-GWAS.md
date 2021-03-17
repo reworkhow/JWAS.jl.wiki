@@ -1,8 +1,4 @@
 # Structure Equation Models for GWAS
-  * [A Multiple-trait Bayesian Variable Selection Regression Method for Integrating Phenotypic Causal Networks in Genome-Wide Association Studies](#mt_g)
-
-## A Multiple-trait Bayesian Variable Selection Regression Method for Integrating Phenotypic Causal Networks in Genome-Wide Association Studies 
-<div id="mt_g" />
 
 ```julia
 # Step 1: Load packages
