@@ -14,6 +14,8 @@
 
  [Genome Wide Association Study](GWAS)	
 
+ [Integrating Phenotypic Causal Networks in GWAS](Integrating-Phenotypic-Causal-Networks-in-GWAS)
+
  [Description of Mixed Effects Model](Description-of-Mixed-Effects-Model)
 
 # FAQ	
