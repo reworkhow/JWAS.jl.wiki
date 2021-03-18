@@ -10,6 +10,8 @@
 
  [Censored Trait Analysis](Censored-Trait-Analysis)
 
+ [Neural Networks](Neural-Networks)
+
  [Cross Validation](Cross-Validation)	
 
  [Genome Wide Association Study](GWAS)	
