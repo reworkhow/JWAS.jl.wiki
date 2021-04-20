@@ -7,7 +7,7 @@
 
 ```julia
 # Step 1: Load packages
-using JWAS,DataFrames,CSV,Statistics,JWAS.Datasets
+using JWAS,DataFrames,CSV,Statistics,JWAS.Datasets,StatsBase
 
 # Step 2: Read data 
 phenofile  = dataset("phenotypes.csv")
@@ -23,7 +23,7 @@ I will simulate a dataset with repeated measures below in a naive way to demonst
 
 
 ```julia
-phenotypes=sort([phenotypes; phenotypes; phenotypes[rand(1:size(phenotypes,1),50),:]])
+phenotypes=sort([phenotypes; phenotypes; phenotypes[sample(1:size(phenotypes,1),50,replace=false),:]])
 phenotypes[!,:y1]=phenotypes[!,:y1]+randn(size(phenotypes,1))
 phenotypes[!,:y2]=phenotypes[!,:y2]+randn(size(phenotypes,1))
 phenotypes[!,:y3]=phenotypes[!,:y3]+randn(size(phenotypes,1))
@@ -31,7 +31,7 @@ phenotypes[!,:pe]=phenotypes[!,:ID]
 show(phenotypes, allcols=true)
 ```
 
-```
+```julia
 # Step 3: Build Model Equations
 model_equation  ="y1 = intercept + x1 + ID + pe + genotypes"
 model = build_model(model_equation);
@@ -48,7 +48,8 @@ out=runMCMC(model,phenotypes);
 
 # Step 7: Check Accuruacy
 results    = innerjoin(out["EBV_y1"], phenotypes, on = :ID) 
-accuruacy  = cor(results[!,:EBV],results[!,:bv1])```
+accuruacy  = cor(results[!,:EBV],results[!,:bv1])
+```
 
 ## Repeated Measures
 <div id="st_g" />
