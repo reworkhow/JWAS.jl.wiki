@@ -4,6 +4,8 @@
 
  [Multiple Trait Analysis](Multiple-Trait-Analysis)
 
+ [Repeated Measures](Repeated-Measures)
+
  [Single Step Analysis](Single-Step-Analysis)
 
  [Categorical Trait Analysis](Categorical-Trait-Analysis)
