@@ -19,7 +19,7 @@ genotypes  = get_genotypes(genofile,separator=',',method="BayesC");
 first(phenotypes,5)
 ```
 
-I will simulate a dataset with repeated measures below in a naive way to demonstrate the use of JWAS for repeated measures. I simply duplicate the whole dataset at first and then duplicate a subset of 50 observations again. Now we have 2 observations on 50 individuals and 3 observations on the remaining 50 individuals. Then I add some noise to the phenotypes. Note that the simulation here is not realistic and I just used it to demonstrate the format of data to fit repeatability models in JWAS. I make a column "pe", which is same to the "ID" column to for permanent environmental effects.  
+I will simulate a dataset with repeated measures below in a naive way to demonstrate the use of JWAS for repeated measures. I simply duplicate the whole dataset at first and then duplicate a subset of 50 observations again. Now we have 2 observations on 50 individuals and 3 observations on the remaining 50 individuals. Then I add some noise to the phenotypes. Note that the simulation here is not realistic and I just used it to demonstrate the data format to fit repeatability models in JWAS. I make a column "pe", which is same to the "ID" column, for permanent environmental effects in the model.  
 
 
 ```
