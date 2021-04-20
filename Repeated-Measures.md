@@ -17,26 +17,40 @@ phenotypes = CSV.read(phenofile,DataFrame,delim = ',',header=true,missingstrings
 pedigree   = get_pedigree(pedfile,separator=",",header=true);
 genotypes  = get_genotypes(genofile,separator=',',method="BayesC");
 first(phenotypes,5)
+```
 
+I will simulate a dataset with repeated measures below in a naive way to demonstrate the use of JWAS for repeated measures. I simply duplicate the whole dataset at first and then duplicate a subset of 50 observations again. Now we have 2 observations on 50 individuals and 3 observations on the remaining 50 individuals. Then I add some noise to the phenotypes. Note that the simulation here is not realistic and I just used it to demonstrate the format of data to fit repeatability models in JWAS. I make a column "pe", which is same to the "ID" column to for permanent environmental effects.  
+
+
+```
+phenotypes=sort([phenotypes; phenotypes; phenotypes[rand(1:size(phenotypes,1),50),:]])
+phenotypes[!,:y1]=phenotypes[!,:y1]+randn(size(phenotypes,1))
+phenotypes[!,:y2]=phenotypes[!,:y2]+randn(size(phenotypes,1))
+phenotypes[!,:y3]=phenotypes[!,:y3]+randn(size(phenotypes,1))
+phenotypes[!,:pe]=phenotypes[!,:ID]
+show(phenotypes, allcols=true)
+```
+
+```
 # Step 3: Build Model Equations
 
-model_equation  ="y1 = intercept + x1 + x2 + x2*x3 + ID + dam + genotypes"
+# Step 3: Build Model Equations
+model_equation  ="y1 = intercept + x1 + ID + pe + genotypes"
 model = build_model(model_equation);
 
 # Step 4: Set Factors or Covariates
 set_covariate(model,"x1");
 
 # Step 5: Set Random or Fixed Effects
-set_random(model,"x2");
-set_random(model,"ID dam",pedigree);
+set_random(model,"ID",pedigree); #polygenic effects
+set_random(model,"pe"); #i.i.d. permanent environmental effects to account for the covariance between observations from the same individual
 
 # Step 6: Run Analysis
 out=runMCMC(model,phenotypes);
 
 # Step 7: Check Accuruacy
 results    = innerjoin(out["EBV_y1"], phenotypes, on = :ID) 
-accuruacy  = cor(results[!,:EBV],results[!,:bv1])
-```
+accuruacy  = cor(results[!,:EBV],results[!,:bv1])```
 
 ## Repeated Measures
 <div id="st_g" />
