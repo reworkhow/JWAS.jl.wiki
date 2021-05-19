@@ -10,7 +10,7 @@ pedfile    = dataset("pedigree.csv")
 genofile   = dataset("GRM.csv")
 phenotypes = CSV.read(phenofile,DataFrame,delim = ',',header=true,missingstrings=["NA"])
 pedigree   = get_pedigree(pedfile,separator=",",header=true);
-genotypes  = get_genotypes(genofile,separator=',',method="GBLUP");
+genotypes  = get_genotypes(genofile,separator=',',method="GBLUP",header=false);
 first(phenotypes,5)
 
 # Step 3: Build Model Equations
@@ -45,7 +45,7 @@ pedfile    = dataset("pedigree.csv")
 genofile   = dataset("GRM.csv")
 phenotypes = CSV.read(phenofile,DataFrame,delim = ',',header=true,missingstrings=["NA"])
 pedigree   = get_pedigree(pedfile,separator=",",header=true);
-genotypes  = get_genotypes(genofile,separator=',',method="BayesC");
+genotypes  = get_genotypes(genofile,separator=',',method="GBLUP",header=false);
 first(phenotypes,5)
 
 # Step 3: Build Model Equations
