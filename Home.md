@@ -20,6 +20,8 @@
 
  [Integrating Phenotypic Causal Networks in GWAS](Integrating-Phenotypic-Causal-Networks-in-GWAS)
 
+[single trait and multiple trait GBLUP by providing the relationship matrix directly](single-trait-and-multiple-trait-GBLUP-by-providing-the-relationship-matrix-directly)
+
  [Description of Mixed Effects Model](Description-of-Mixed-Effects-Model)
 
 # FAQ	
