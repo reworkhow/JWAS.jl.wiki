@@ -1,4 +1,22 @@
-# Sinlge-trait analysis
+To fit single-trait and multiple-trait GBLUP by providing the relationship matrix directly, users just need to simply provide the genomic relationship matrix in the get_genotypes function as
+
+```julia
+genotypes  = get_genotypes("GRM.csv",separator=',',method="GBLUP",header=false);
+```
+
+The format of "GRM.csv" is as follows,
+
+```
+a1,1.0581,-0.0311,0.0287
+a2,-0.0311,0.9627,0.0798
+a3,0.0287,0.0798,0.9115
+```
+
+This is a genomic relationship matrix for 3 individuals including a1,a2, and a3. The 1st column is the individual ID. Note that the header can **not** be included in the file and the argument `header=false` should be used in the add_genotypes() function.
+
+
+
+# Single-trait analysis
 
 ```julia
 # Step 1: Load packages
