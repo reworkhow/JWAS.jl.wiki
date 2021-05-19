@@ -8,8 +8,8 @@ The format of "GRM.csv" is as follows,
 
 ```
 a1,1.0581,-0.0311,0.0287
-a2,-0.0311,0.9627,0.0798
-a3,0.0287,0.0798,0.9115
+a2,-0.0311,1.0132,0.0798
+a3,0.0287,0.0798,1.0021
 ```
 
 This is a genomic relationship matrix for 3 individuals including a1, a2, and a3. The 1st column is for the individual IDs. Note that the header can **NOT** be included in the file and the argument `header=false` should be used in the get_genotypes() function.
