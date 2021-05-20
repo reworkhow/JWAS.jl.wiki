@@ -32,7 +32,7 @@ for i in 1:nfold
     set_random(model,"ID dam",pedigree);
     out    = runMCMC(model,phenotypes[train, :]);
 
-    results    = innerjoin(out["EBV_y1"], phenotypes, on = :ID) 
+    results    = innerjoin(phenotypes, out["EBV_y1"], on = :ID) 
     accuruacy[i]  = cor(results[test,:EBV],results[test,:bv1])
     println("Accuruacy: ",accuruacy[i])
 end
