@@ -3,7 +3,7 @@ Simple quality control is available for genotypes. In `get_genotypes` function, 
 
 
 ```julia
-using JWAS,DataFrames,CSV,Statistics,JWAS.Datasets
+using JWAS,JWAS.Datasets
 genofile   = dataset("genotypes.csv")
 genotypes  = get_genotypes(genofile, separator=',', quality_control=true, MAF=0.05);
 ```
