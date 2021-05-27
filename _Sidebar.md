@@ -24,8 +24,7 @@
 
  [Description of Mixed Effects Model](Description-of-Mixed-Effects-Model)
 
-[quality control of genotypes](quality-control-of-genotypes
-)
+[quality control of genotypes](quality-control-of-genotypes)
 
 
 # FAQ	
