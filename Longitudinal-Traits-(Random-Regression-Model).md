@@ -31,7 +31,7 @@ phenotype = DataFrame(ID = repeat(phenotype[!,:ID], inner = nTime),
 # Add consistent noise
 phenotype[!,:Y] = phenotype[!,:Y] + randn(size(phenotype,1))
 
-# fixed linear regression covariates
+# fixed linear regression covariates and random effects
 phenotype[!,:x2] = phenotype[!,:time]
 phenotype[!,:pe] = phenotype[!,:ID]
 
