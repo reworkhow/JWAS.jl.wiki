@@ -34,16 +34,33 @@ my_structure = [0.0 0.0 0.0
                 1.0 0.0 0.0
                 1.0 0.0 0.0]
 out=runMCMC(model,phenotypes,causal_structure=my_structure);
-
-# Step 7: GWAS of Direct Marker Effects
 ```
+
+# GWAS of Direct Marker Effects on Trait y2
+
+```julia
 #Compute the model frequency for each marker (the probability the marker is included in the model).
-marker_effects_file="results/MCMC_samples_marker_effects_genotypes_y1.txt"
+marker_effects_file="results/MCMC_samples_marker_effects_genotypes_y2.txt"
 GWAS(marker_effects_file,header=true)
 
 #Compute the posterior probability of association of the genomic window that explains a large proportion of the total genetic variance
 map_file=dataset("map.csv")
-marker_effects_file="results/MCMC_samples_marker_effects_genotypes_y1.txt"
+marker_effects_file="results/MCMC_samples_marker_effects_genotypes_y2.txt"
 out=GWAS(model,map_file,marker_effects_file,header=true,window_size="1 Mb")
 ```
+
+# GWAS of Indirect Marker Effects on Trait y2
+
+```julia
+#Compute the model frequency for each marker (the probability the marker is included in the model).
+marker_effects_file="results/MCMC_samples_indirect_marker_effects_genotypes_y2.txt"
+GWAS(marker_effects_file,header=true)
+
+#Compute the posterior probability of association of the genomic window that explains a large proportion of the total genetic variance
+map_file=dataset("map.csv")
+marker_effects_file="results/MCMC_samples_indirect_marker_effects_genotypes_y2.txt"
+out=GWAS(model,map_file,marker_effects_file,header=true,window_size="1 Mb")
+```
+
+
 
