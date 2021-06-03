@@ -1,7 +1,13 @@
 # Bayesian Neural Networks
 
-## SInlge-trait Bayesian Neural Networks (Genomic data)
+## Single-trait Bayesian Neural Networks (Genomic data)
 <div id="st_g" />
+
+### example(a): fully-connected neural networks (with multi-trait Bayesian Alphabet)
+- activation function: tanh (other supported activation functions: "sigmoid", "relu", "leakyrelu", "linear")
+- sampler: Hamiltonian Monte Carlo (to sample hidden nodes)
+- number of hidden nodes: 3
+- bayesian model: multi-trait BayesC (to sample marker effects)
 
 ```julia
 # Step 1: Load packages
@@ -9,21 +15,48 @@ using JWAS,DataFrames,CSV,Statistics,JWAS.Datasets
 
 # Step 2: Read data 
 phenofile  = dataset("phenotypes.csv")
-pedfile    = dataset("pedigree.csv")
 genofile   = dataset("genotypes.csv")
 phenotypes = CSV.read(phenofile,DataFrame,delim = ',',header=true,missingstrings=["NA"])
 genotypes  = get_genotypes(genofile,separator=',',method="BayesC");
-first(phenotypes,5)
 
 # Step 3: Build Model Equations
-
 model_equation  ="y1 = intercept + genotypes"
-model = build_model(model_equation,num_latent_traits=5,nonlinear_function="Neural Network");
+model = build_model(model_equation,num_latent_traits=3,nonlinear_function="Neural Network",activation_function="tanh");
 
 # Step 6: Run Analysis
-out=runMCMC(model,phenotypes);
+out=runMCMC(model,phenotypes); 
 
 # Step 7: Check Accuruacy
 results    = innerjoin(out["EBV_NonLinear"], phenotypes, on = :ID) 
 accuruacy  = cor(results[!,:EBV],results[!,:bv1])
 ```
+
+
+### example(b): fully-connected neural networks (with multiple single-trait Bayesian Alphabet)
+example(a) vs example(b), in example(b):
+- set `mega_trait=true` in `runMCMC()` function to perform multiple single-trait Bayesian Alphabet.
+- bayesian model: multiple single-trait BayesC
+
+```julia
+# Step 1: Load packages
+using JWAS,DataFrames,CSV,Statistics,JWAS.Datasets
+
+# Step 2: Read data 
+phenofile  = dataset("phenotypes.csv")
+genofile   = dataset("genotypes.csv")
+phenotypes = CSV.read(phenofile,DataFrame,delim = ',',header=true,missingstrings=["NA"])
+genotypes  = get_genotypes(genofile,separator=',',method="BayesC");
+
+# Step 3: Build Model Equations
+model_equation  ="y1 = intercept + genotypes"
+model = build_model(model_equation,num_latent_traits=3,nonlinear_function="Neural Network",activation_function="tanh");
+
+# Step 6: Run Analysis
+out=runMCMC(model,phenotypes,mega_trait=true); 
+
+# Step 7: Check Accuruacy
+results    = innerjoin(out["EBV_NonLinear"], phenotypes, on = :ID) 
+accuruacy  = cor(results[!,:EBV],results[!,:bv1])
+```
+
+
