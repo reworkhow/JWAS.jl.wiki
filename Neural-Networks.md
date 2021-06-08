@@ -3,7 +3,7 @@
 ## Single-trait Bayesian Neural Networks (Genomic data)
 <div id="st_g" />
 
-### example(a): fully-connected neural networks (with multi-trait Bayesian Alphabet)
+### example(a): fully-connected neural networks (using t-trait Bayesian Alphabet with t = number of hidden nodes)
 - activation function: tanh (other supported activation functions: "sigmoid", "relu", "leakyrelu", "linear")
 - sampler: Hamiltonian Monte Carlo (to sample hidden nodes)
 - number of hidden nodes: 3
@@ -32,9 +32,9 @@ accuruacy  = cor(results[!,:EBV],results[!,:bv1])
 ```
 
 
-### example(b): fully-connected neural networks (with multiple single-trait Bayesian Alphabet)
+### example(b): fully-connected neural networks (using independent single-trait Bayesian Alphabet for each hidden node)
 example(a) vs example(b), in example(b):
-- set `mega_trait=true` in `runMCMC()` function to perform multiple single-trait Bayesian Alphabet.
+- set `mega_trait=true` in `runMCMC()` function to perform multiple independent single-trait Bayesian Alphabet.
 - bayesian model: multiple single-trait BayesC
 
 ```julia
