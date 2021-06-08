@@ -35,7 +35,7 @@ accuruacy  = cor(results[!,:EBV],results[!,:bv1])
 ### example(b): fully-connected neural networks (using independent single-trait Bayesian Alphabet for each hidden node)
 example(a) vs example(b), in example(b):
 - set `mega_trait=true` in `runMCMC()` function to perform multiple independent single-trait Bayesian Alphabet.
-- bayesian model: multiple single-trait BayesC
+- bayesian model: multiple independent single-trait BayesC (to sample marker effects)
 
 ```julia
 # Step 1: Load packages
