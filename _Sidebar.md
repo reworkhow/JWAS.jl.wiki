@@ -14,6 +14,8 @@
 
  [Neural Networks](Neural-Networks)
 
+ [Multi-class Bayesian Analysis](Multi-class-Bayesian-analysis)
+
  [Cross Validation](Cross-Validation)	
 
  [Genome Wide Association Study](GWAS)	
