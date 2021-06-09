@@ -5,7 +5,7 @@
 
 > Multi-class Bayesian Alphabet model is used when multiple genome data are included in the model. 
 
-Below we will split the dataset "genofile" into two classes assuming genomic regions composed of marker 1~500 and marker 501~1000 represent 2 genetic architectures (class 1 and class 2). This is used to demonstrate the multi-class anlaysis using JWAS. Users will assign markers to multiple groups given additional biological information.
+Below we will split the dataset "genofile" into two classes assuming genomic regions composed of marker 1 to 500 and marker 501 to 1000 represent 2 genetic architectures (class 1 and class 2). This is used to demonstrate the multi-class anlaysis using JWAS. Users will assign markers to multiple groups given additional biological information.
 
 ```julia
 using JWAS,DataFrames,CSV,Statistics,JWAS.Datasets
