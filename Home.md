@@ -14,7 +14,7 @@
 
  [Neural Networks](Neural-Networks)
 
- [Multi-class Bayesian Analysis](Multi-class-Bayesian-analysis)
+ [Multi-class Bayesian Analysis](Multiclass-Bayesian-analysis)
 
  [Cross Validation](Cross-Validation)	
 
