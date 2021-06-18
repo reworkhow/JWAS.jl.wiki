@@ -74,7 +74,7 @@ Below is a list of files containing estimates and standard deviations for variab
 | EBV_y13.txt       | estimated breeding values for hidden node 3      |
 |genetic_variance.txt                   | estimated genetic variance-covariance for all hidden nodes |
 |heritability.txt                       | estimated heritability                                     |
-|location_parameters.txt                | estimated non-genetic effects                              |
+|location_parameters.txt                | estimated bias of all hidden nodes                         |
 |neural_networks_bias_and_weights.txt.  | estimated bias of observed trait and weights between hidden nodes and observed trait|
 |pi_genotypes.txt                       | estimated pi                                               | 
 |marker_effects_genotypes.txt           | estimated marker effects for all hidden nodes              |
