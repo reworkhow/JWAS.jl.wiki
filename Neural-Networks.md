@@ -72,12 +72,12 @@ Below is a list of files containing estimates and standard deviations for variab
 | EBV_y11.txt       | estimated breeding values for hidden node 1      |
 | EBV_y12.txt       | estimated breeding values for hidden node 2      |
 | EBV_y13.txt       | estimated breeding values for hidden node 3      |
-|genetic_variance.txt                   | estimated genetic variance-covariance for all hidden nodes |
-|heritability.txt                       | estimated heritability                                     |
-|location_parameters.txt                | estimated bias of all hidden nodes                         |
+|genetic_variance.txt                   | estimated genetic variance-covariance of all hidden nodes |
+|heritability.txt                       | estimated heritability of all hidden nodes                |
+|location_parameters.txt                | estimated bias of all hidden nodes                        |
 |neural_networks_bias_and_weights.txt.  | estimated bias of observed trait and weights between hidden nodes and observed trait|
-|pi_genotypes.txt                       | estimated pi                                               | 
-|marker_effects_genotypes.txt           | estimated marker effects for all hidden nodes              |
+|pi_genotypes.txt                       | estimated pi of all hidden nodes                          | 
+|marker_effects_genotypes.txt           | estimated marker effects of all hidden nodes              |
 |residual_variance.txt                  | estimated residual variance-covariance for all hidden nodes| 
 
 Below is a list of files containing MCMC samples for variables of interest. 
@@ -89,13 +89,13 @@ Below is a list of files containing MCMC samples for variables of interest.
 | MCMC_samples_EBV_y12.txt     | MCMC samples from the posterior distribution of breeding values for hidden node 2       |
 | MCMC_samples_EBV_y13.txt     | MCMC samples from the posterior distribution of breeding values for hidden node 3       |
 |MCMC_samples_genetic_variance.txt                   | MCMC samples from the posterior distribution of genetic variance-covariance for all hidden nodes   |
-|MCMC_samples_heritability.txt                       | MCMC samples from the posterior distribution of heritability                                 | 
+|MCMC_samples_heritability.txt                       | MCMC samples from the posterior distribution of heritability for all hidden nodes                                | 
 |MCMC_samples_marker_effects_genotypes_y11            |MCMC samples from the posterior distribution of marker effects for hidden node 1           |
 |MCMC_samples_marker_effects_genotypes_y12            |MCMC samples from the posterior distribution of marker effects for hidden node 2           |
 |MCMC_samples_marker_effects_genotypes_y13            |MCMC samples from the posterior distribution of marker effects for hidden node 3           |
 |MCMC_samples_marker_effects_variances_genotypes.txt | MCMC samples from the posterior distribution of marker effect variance for all hidden nodes        |
 |MCMC_samples_neural_networks_bias_and_weights.txt.  | MCMC samples from the posterior distribution of bias of observed trait and weights between hidden nodes and observed trait|
-|MCMC_samples_pi_genotypes.txt                       | MCMC samples from the posterior distribution of pi                                           |
+|MCMC_samples_pi_genotypes.txt                       | MCMC samples from the posterior distribution of pi for all hidden nodes                                          |
 |MCMC_samples_residual_variance.txt                  |  MCMC samples from the posterior distribution of residual variance-covariance for all hidden nodes |
 
 
