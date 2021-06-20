@@ -32,7 +32,7 @@ accuruacy  = cor(results[!,:EBV],results[!,:bv1])
 ```
 
 
-### example(b): fully-connected neural networks (using independent single-trait Bayesian Alphabet for each hidden node)
+### example(b): fully-connected neural networks (mega-trait: using independent single-trait Bayesian Alphabet for each hidden node)
 example(a) vs example(b), in example(b):
 - set `mega_trait=true` in `runMCMC()` function to perform multiple independent single-trait Bayesian Alphabet.
 - bayesian model: multiple independent single-trait BayesC (to sample marker effects)
@@ -60,7 +60,10 @@ accuruacy  = cor(results[!,:EBV],results[!,:bv1])
 ```
 
 
-### Output files:
+
+
+
+## Example output files:
 
 In NNBayes, the i-th hidden nodes will be named as "trait name"+"i". In our example, the observed trait is named "y1", and there are 3 hidden nodes, so the hidden nodes are named as "y11", "y12", and "y13", respectively.
 
@@ -100,8 +103,37 @@ Below is a list of files containing MCMC samples for variables of interest.
 
 
 
+## More flexible usage:
 
+### example(c): fully-connected neural networks with user-defined relationship between hidden nodes and observed trait
+- number of hidden nodes: 2
+- nonlinear function (to define relationship between hidden nodes and observed trait): y = sqrt(x1^2 / (x1^2 + x2^2))
+- activation function: not allowed!
+- sampler: Matropolis-Hastings (to sample hidden nodes)
+- bayesian model: multi-trait BayesC (to sample marker effects)
 
+```julia
+# Step 1: Load packages
+using JWAS,DataFrames,CSV,Statistics,JWAS.Datasets
+
+# Step 2: Read data
+phenofile  = dataset("phenotypes.csv")
+genofile   = dataset("genotypes.csv")
+phenotypes = CSV.read(phenofile,DataFrame,delim = ',',header=true,missingstrings=["NA"])
+genotypes  = get_genotypes(genofile,separator=',',method="BayesC");
+
+# Step 3: Build Model Equations
+pig_growth(x1,x2) = sqrt(x1^2 / (x1^2 + x2^2))
+model_equation  ="y1 = intercept + genotypes"
+model = build_model(model_equation,num_latent_traits=2,nonlinear_function=pig_growth);
+
+# Step 4: Run Analysis
+out   = runMCMC(model,phenotypes);
+
+# Step 5: Check Accuruacy
+results    = innerjoin(out["EBV_NonLinear"], phenotypes, on = :ID)
+accuruacy  = cor(results[!,:EBV],results[!,:bv1])
+```
 
 
 
