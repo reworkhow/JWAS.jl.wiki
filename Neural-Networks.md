@@ -1,5 +1,9 @@
 # Bayesian Neural Networks
 
+Fully- vs partially-connected neural networks in NNBayes:
+![](https://github.com/reworkhow/JWAS.jl/blob/BayesNN/src/4.Datasets/src/wiki_full_vs_partial.png)
+
+
 ## Single-trait Bayesian Neural Networks (Genomic data)
 <div id="st_g" />
 
