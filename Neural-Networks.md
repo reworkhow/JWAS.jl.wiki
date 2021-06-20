@@ -166,4 +166,85 @@ accuruacy  = cor(results[!,:EBV],results[!,:bv1])
 ```
 
 
+### example(e): partial-connected neural networks
+- number of hidden nodes: 3
+- nonlinear function (to define relationship between hidden nodes and observed trait): y = sqrt(x1^2 / (x1^2 + x2^2 + x3^2))
+- activation function: not allowed!
+- sampler: Matropolis-Hastings (to sample hidden nodes)
+- bayesian model (to sample marker effects): 
+  - genotype group 1: single-trait BayesA
+  - genotype group 2: single-trait BayesB
+  - genotype group 3: single-trait BayesC
 
+
+```julia
+# Step 1: Load packages
+using JWAS,DataFrames,CSV,Statistics,JWAS.Datasets
+
+# Step 2: Read data
+phenofile   = dataset("phenotypes.csv")
+genofile1   = dataset("genotypes_group1.csv")
+genofile2   = dataset("genotypes_group2.csv")
+genofile3   = dataset("genotypes_group3.csv")
+
+phenotypes = CSV.read(phenofile,DataFrame,delim = ',',header=true,missingstrings=["NA"])
+global geno1  = get_genotypes(genofile1,separator=',',method="BayesA");
+global geno2  = get_genotypes(genofile2,separator=',',method="BayesB");
+global geno3  = get_genotypes(genofile3,separator=',',method="BayesC");
+
+# Step 3: Build Model Equations
+model_equation = "y1 = intercept + geno1 + geno2 + geno3";
+model = build_model(model_equation,
+		    nnbayes_partial = true,
+		    nonlinear_function="Neural Network",
+		    num_latent_traits=3,
+		    activation_function="tanh")
+
+# Step 4: Run Analysis
+out = runMCMC(model, phenotypes, mega_trait=true);
+
+# Step 5: Check Accuruacy
+results    = innerjoin(out["EBV_NonLinear"], phenotypes, on = :ID)
+accuruacy  = cor(results[!,:EBV],results[!,:bv1])
+```
+
+### example(f): partial-connected neural networks with user-defined relationship between hidden nodes and observed trait
+- number of hidden nodes: 3
+- nonlinear function (to define relationship between hidden nodes and observed trait): y = sqrt(x1^2 / (x1^2 + x2^2 + x3^2))
+- activation function: not allowed!
+- sampler: Matropolis-Hastings (to sample hidden nodes)
+- bayesian model (to sample marker effects): 
+  - genotype group 1: single-trait BayesA
+  - genotype group 2: single-trait BayesB
+  - genotype group 3: single-trait BayesC
+
+```
+# Step 1: Load packages
+using JWAS,DataFrames,CSV,Statistics,JWAS.Datasets
+
+# Step 2: Read data
+phenofile   = dataset("phenotypes.csv")
+genofile1   = dataset("genotypes_group1.csv")
+genofile2   = dataset("genotypes_group2.csv")
+genofile3   = dataset("genotypes_group3.csv")
+
+phenotypes    = CSV.read(phenofile,DataFrame,delim = ',',header=true,missingstrings=["NA"])
+global geno1  = get_genotypes(genofile1,separator=',',method="BayesA");
+global geno2  = get_genotypes(genofile2,separator=',',method="BayesB");
+global geno3  = get_genotypes(genofile3,separator=',',method="BayesC");
+
+# Step 3: Build Model Equations
+pig_growth(x1,x2,x3) = sqrt(x1^2 / (x1^2 + x2^2 + x3^2))
+model_equation = "y1 = intercept + geno1 + geno2 + geno3";
+model = build_model(model_equation,
+		    nnbayes_partial = true,
+		    num_latent_traits=3,
+		    nonlinear_function=pig_growth)
+
+# Step 4: Run Analysis
+out = runMCMC(model, phenotypes, mega_trait=true);
+
+# Step 5: Check Accuruacy
+results    = innerjoin(out["EBV_NonLinear"], phenotypes, on = :ID)
+accuruacy  = cor(results[!,:EBV],results[!,:bv1])
+```
