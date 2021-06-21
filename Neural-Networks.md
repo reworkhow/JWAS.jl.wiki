@@ -11,7 +11,8 @@ Fully- vs partially-connected neural networks in NNBayes:
 - activation function: tanh (other supported activation functions: "sigmoid", "relu", "leakyrelu", "linear")
 - sampler: Hamiltonian Monte Carlo (to sample hidden nodes)
 - number of hidden nodes: 3
-- bayesian model: multi-trait BayesC (to sample marker effects)
+- bayesian model: multiple independent single-trait BayesC (to sample marker effects)
+
 
 ```julia
 # Step 1: Load packages
@@ -36,34 +37,7 @@ accuruacy  = cor(results[!,:EBV],results[!,:bv1])
 ```
 
 
-### example(b): fully-connected neural networks (mega-trait: using independent single-trait Bayesian Alphabet for each hidden node)
-example(a) vs example(b), in example(b):
-- set `mega_trait=true` in `runMCMC()` function to perform multiple independent single-trait Bayesian Alphabet.
-- bayesian model: multiple independent single-trait BayesC (to sample marker effects)
-
-```julia
-# Step 1: Load packages
-using JWAS,DataFrames,CSV,Statistics,JWAS.Datasets
-
-# Step 2: Read data 
-phenofile  = dataset("phenotypes.csv")
-genofile   = dataset("genotypes.csv")
-phenotypes = CSV.read(phenofile,DataFrame,delim = ',',header=true,missingstrings=["NA"])
-genotypes  = get_genotypes(genofile,separator=',',method="BayesC");
-
-# Step 3: Build Model Equations
-model_equation  ="y1 = intercept + genotypes"
-model = build_model(model_equation,num_latent_traits=3,nonlinear_function="Neural Network",activation_function="tanh");
-
-# Step 4: Run Analysis
-out=runMCMC(model,phenotypes,mega_trait=true); 
-
-# Step 5: Check Accuruacy
-results    = innerjoin(out["EBV_NonLinear"], phenotypes, on = :ID) 
-accuruacy  = cor(results[!,:EBV],results[!,:bv1])
-```
-
-
+Note, to use multi-trait Bayesian Alphabet model to sample marker effects, please set `mega_trait=false` in `runMCMC()` function.
 
 
 
@@ -114,7 +88,7 @@ Below is a list of files containing MCMC samples for variables of interest.
 - nonlinear function (to define relationship between hidden nodes and observed trait): y = sqrt(x1^2 / (x1^2 + x2^2))
 - activation function: not allowed!
 - sampler: Matropolis-Hastings (to sample hidden nodes)
-- bayesian model: multi-trait BayesC (to sample marker effects)
+- bayesian model: multiple independent single-trait BayesC (to sample marker effects)
 
 ```julia
 # Step 1: Load packages
@@ -133,36 +107,6 @@ model = build_model(model_equation,num_latent_traits=2,nonlinear_function=pig_gr
 
 # Step 4: Run Analysis
 out   = runMCMC(model,phenotypes);
-
-# Step 5: Check Accuruacy
-results    = innerjoin(out["EBV_NonLinear"], phenotypes, on = :ID)
-accuruacy  = cor(results[!,:EBV],results[!,:bv1])
-```
-
-
-
-
-### example(d): fully-connected neural networks with user-defined relationship between hidden nodes and observed trait (mega-trait)
-example(c) vs example(d), in example(d):
-- set `mega_trait=true` in `runMCMC()` function to perform multiple independent single-trait Bayesian Alphabet.
-- bayesian model: multiple independent single-trait BayesC (to sample marker effects)
-```
-# Step 1: Load packages
-using JWAS,DataFrames,CSV,Statistics,JWAS.Datasets
-
-# Step 2: Read data
-phenofile  = dataset("phenotypes.csv")
-genofile   = dataset("genotypes.csv")
-phenotypes = CSV.read(phenofile,DataFrame,delim = ',',header=true,missingstrings=["NA"])
-genotypes  = get_genotypes(genofile,separator=',',method="BayesC");
-
-# Step 3: Build Model Equations
-pig_growth(x1,x2) = sqrt(x1^2 / (x1^2 + x2^2))
-model_equation  ="y1 = intercept + genotypes"
-model = build_model(model_equation,num_latent_traits=2,nonlinear_function=pig_growth);
-
-# Step 4: Run Analysis
-out   = runMCMC(model,phenotypes,mega_trait=true);
 
 # Step 5: Check Accuruacy
 results    = innerjoin(out["EBV_NonLinear"], phenotypes, on = :ID)
@@ -205,7 +149,7 @@ model = build_model(model_equation,
 		    activation_function="tanh")
 
 # Step 4: Run Analysis
-out = runMCMC(model, phenotypes, mega_trait=true);
+out = runMCMC(model, phenotypes);
 
 # Step 5: Check Accuruacy
 results    = innerjoin(out["EBV_NonLinear"], phenotypes, on = :ID)
@@ -246,7 +190,7 @@ model = build_model(model_equation,
 		    nonlinear_function=pig_growth)
 
 # Step 4: Run Analysis
-out = runMCMC(model, phenotypes, mega_trait=true);
+out = runMCMC(model, phenotypes);
 
 # Step 5: Check Accuruacy
 results    = innerjoin(out["EBV_NonLinear"], phenotypes, on = :ID)
