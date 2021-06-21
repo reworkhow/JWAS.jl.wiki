@@ -7,11 +7,13 @@ Fully- vs partially-connected neural networks in NNBayes:
 ## Single-trait Bayesian Neural Networks (Genomic data)
 <div id="st_g" />
 
-### example(a): fully-connected neural networks (using t-trait Bayesian Alphabet with t = number of hidden nodes)
+### example(a): fully-connected neural networks
 - activation function: tanh (other supported activation functions: "sigmoid", "relu", "leakyrelu", "linear")
 - sampler: Hamiltonian Monte Carlo (to sample hidden nodes)
 - number of hidden nodes: 3
 - bayesian model: multiple independent single-trait BayesC (to sample marker effects)
+
+Note, to use multi-trait Bayesian Alphabet model to sample marker effects, please set `mega_trait=false` in `runMCMC()` function.
 
 
 ```julia
@@ -37,7 +39,7 @@ accuruacy  = cor(results[!,:EBV],results[!,:bv1])
 ```
 
 
-Note, to use multi-trait Bayesian Alphabet model to sample marker effects, please set `mega_trait=false` in `runMCMC()` function.
+
 
 
 
@@ -83,12 +85,15 @@ Below is a list of files containing MCMC samples for variables of interest.
 
 ## More flexible usage:
 
-### example(c): fully-connected neural networks with user-defined relationship between hidden nodes and observed trait
+### example(b): fully-connected neural networks with user-defined relationship between hidden nodes and observed trait
 - number of hidden nodes: 2
 - nonlinear function (to define relationship between hidden nodes and observed trait): y = sqrt(x1^2 / (x1^2 + x2^2))
 - activation function: not allowed!
 - sampler: Matropolis-Hastings (to sample hidden nodes)
 - bayesian model: multiple independent single-trait BayesC (to sample marker effects)
+
+Note, to use multi-trait Bayesian Alphabet model to sample marker effects, please set `mega_trait=false` in `runMCMC()` function.
+
 
 ```julia
 # Step 1: Load packages
@@ -114,7 +119,7 @@ accuruacy  = cor(results[!,:EBV],results[!,:bv1])
 ```
 
 
-### example(e): partial-connected neural networks
+### example(c): partial-connected neural networks
 - number of hidden nodes: 3
 - nonlinear function (to define relationship between hidden nodes and observed trait): y = sqrt(x1^2 / (x1^2 + x2^2 + x3^2))
 - activation function: not allowed!
@@ -156,7 +161,7 @@ results    = innerjoin(out["EBV_NonLinear"], phenotypes, on = :ID)
 accuruacy  = cor(results[!,:EBV],results[!,:bv1])
 ```
 
-### example(f): partial-connected neural networks with user-defined relationship between hidden nodes and observed trait
+### example(d): partial-connected neural networks with user-defined relationship between hidden nodes and observed trait
 - number of hidden nodes: 3
 - nonlinear function (to define relationship between hidden nodes and observed trait): y = sqrt(x1^2 / (x1^2 + x2^2 + x3^2))
 - activation function: not allowed!
