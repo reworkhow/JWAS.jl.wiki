@@ -11,9 +11,7 @@ Fully- vs partially-connected neural networks in NNBayes:
 - activation function: tanh (other supported activation functions: "sigmoid", "relu", "leakyrelu", "linear")
 - sampler: Hamiltonian Monte Carlo (to sample hidden nodes)
 - number of hidden nodes: 3
-- bayesian model: multiple independent single-trait BayesC (to sample marker effects)
-
-Note, to use multi-trait Bayesian Alphabet model to sample marker effects, please set `mega_trait=false` in `runMCMC()` function.
+- Bayesian model: multiple independent single-trait BayesC (to sample marker effects). Note, to use multi-trait Bayesian Alphabet models to sample marker effects, please set `mega_trait=false` in `runMCMC()` function.
 
 
 ```julia
@@ -92,8 +90,6 @@ Below is a list of files containing MCMC samples for variables of interest.
 - sampler: Matropolis-Hastings (to sample hidden nodes)
 - bayesian model: multiple independent single-trait BayesC (to sample marker effects)
 
-Note, to use multi-trait Bayesian Alphabet model to sample marker effects, please set `mega_trait=false` in `runMCMC()` function.
-
 
 ```julia
 # Step 1: Load packages
@@ -141,9 +137,9 @@ genofile2   = dataset("genotypes_group2.csv")
 genofile3   = dataset("genotypes_group3.csv")
 
 phenotypes = CSV.read(phenofile,DataFrame,delim = ',',header=true,missingstrings=["NA"])
-global geno1  = get_genotypes(genofile1,separator=',',method="BayesA");
-global geno2  = get_genotypes(genofile2,separator=',',method="BayesB");
-global geno3  = get_genotypes(genofile3,separator=',',method="BayesC");
+geno1  = get_genotypes(genofile1,separator=',',method="BayesA");
+geno2  = get_genotypes(genofile2,separator=',',method="BayesB");
+geno3  = get_genotypes(genofile3,separator=',',method="BayesC");
 
 # Step 3: Build Model Equations
 model_equation = "y1 = intercept + geno1 + geno2 + geno3";
@@ -182,9 +178,9 @@ genofile2   = dataset("genotypes_group2.csv")
 genofile3   = dataset("genotypes_group3.csv")
 
 phenotypes    = CSV.read(phenofile,DataFrame,delim = ',',header=true,missingstrings=["NA"])
-global geno1  = get_genotypes(genofile1,separator=',',method="BayesA");
-global geno2  = get_genotypes(genofile2,separator=',',method="BayesB");
-global geno3  = get_genotypes(genofile3,separator=',',method="BayesC");
+geno1  = get_genotypes(genofile1,separator=',',method="BayesA");
+geno2  = get_genotypes(genofile2,separator=',',method="BayesB");
+geno3  = get_genotypes(genofile3,separator=',',method="BayesC");
 
 # Step 3: Build Model Equations
 pig_growth(x1,x2,x3) = sqrt(x1^2 / (x1^2 + x2^2 + x3^2))
