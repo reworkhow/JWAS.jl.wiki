@@ -119,7 +119,7 @@ accuruacy  = cor(results[!,:EBV],results[!,:bv1])
 - number of hidden nodes: 3
 - nonlinear function (to define relationship between hidden nodes and observed trait): y = sqrt(x1^2 / (x1^2 + x2^2 + x3^2))
 - activation function: not allowed!
-- sampler: Matropolis-Hastings (to sample hidden nodes)
+- sampler: Hamiltonian Monte Carlo (to sample hidden nodes)
 - bayesian model (to sample marker effects): 
   - genotype group 1: single-trait BayesA
   - genotype group 2: single-trait BayesB
@@ -167,7 +167,7 @@ accuruacy  = cor(results[!,:EBV],results[!,:bv1])
   - genotype group 2: single-trait BayesB
   - genotype group 3: single-trait BayesC
 
-```
+```julia
 # Step 1: Load packages
 using JWAS,DataFrames,CSV,Statistics,JWAS.Datasets
 
