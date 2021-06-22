@@ -26,7 +26,9 @@ genotypes  = get_genotypes(genofile,separator=',',method="BayesC");
 
 # Step 3: Build Model Equations
 model_equation  ="y1 = intercept + genotypes"
-model = build_model(model_equation,num_latent_traits=3,nonlinear_function="Neural Network",activation_function="tanh");
+model = build_model(model_equation,
+		    num_hidden_nodes=3,
+		    nonlinear_function="tanh");
 
 # Step 4: Run Analysis
 out=runMCMC(model,phenotypes); 
@@ -104,7 +106,8 @@ genotypes  = get_genotypes(genofile,separator=',',method="BayesC");
 # Step 3: Build Model Equations
 pig_growth(x1,x2) = sqrt(x1^2 / (x1^2 + x2^2))
 model_equation  ="y1 = intercept + genotypes"
-model = build_model(model_equation,num_latent_traits=2,nonlinear_function=pig_growth);
+model = build_model(model_equation,
+                    nonlinear_function=pig_growth);
 
 # Step 4: Run Analysis
 out   = runMCMC(model,phenotypes);
@@ -144,10 +147,7 @@ geno3  = get_genotypes(genofile3,separator=',',method="BayesC");
 # Step 3: Build Model Equations
 model_equation = "y1 = intercept + geno1 + geno2 + geno3";
 model = build_model(model_equation,
-		    nnbayes_partial = true,
-		    nonlinear_function="Neural Network",
-		    num_latent_traits=3,
-		    activation_function="tanh")
+		    nonlinear_function="tanh")
 
 # Step 4: Run Analysis
 out = runMCMC(model, phenotypes);
@@ -186,8 +186,6 @@ geno3  = get_genotypes(genofile3,separator=',',method="BayesC");
 pig_growth(x1,x2,x3) = sqrt(x1^2 / (x1^2 + x2^2 + x3^2))
 model_equation = "y1 = intercept + geno1 + geno2 + geno3";
 model = build_model(model_equation,
-		    nnbayes_partial = true,
-		    num_latent_traits=3,
 		    nonlinear_function=pig_growth)
 
 # Step 4: Run Analysis
