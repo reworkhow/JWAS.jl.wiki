@@ -1,17 +1,22 @@
 # Bayesian Neural Networks
 
-Fully- vs partially-connected neural networks in NNBayes:
+The flexibility of NNBayes can be demonstrated below. NNBayes can fit fully-connected neural networks ((a),(b)), or partial-connected neural networks ((c),(d)). Also, the relationship between hidden nodes and observed trait can be based on the activation function ((a),(c)), or defined by a user-defined function ((b),(d)). 
+
 ![](https://github.com/reworkhow/JWAS.jl/blob/BayesNN/src/4.Datasets/src/wiki_full_vs_partial.png)
+
+The code to perform different neural networks is summarized below:
+
+![](https://github.com/reworkhow/JWAS.jl/blob/BayesNN/src/4.Datasets/src/wiki_code_example.png)
 
 
 ## Single-trait Bayesian Neural Networks (Genomic data)
 <div id="st_g" />
 
 ### example(a): fully-connected neural networks
-- activation function: tanh (other supported activation functions: "sigmoid", "relu", "leakyrelu", "linear")
-- sampler: Hamiltonian Monte Carlo (to sample hidden nodes)
+- nonlinear function (to define relationship between hidden nodes and observed trait): tanh (other supported activation functions: "sigmoid", "relu", "leakyrelu", "linear")
 - number of hidden nodes: 3
 - Bayesian model: multiple independent single-trait BayesC (to sample marker effects). Note, to use multi-trait Bayesian Alphabet models to sample marker effects, please set `mega_trait=false` in `runMCMC()` function.
+- sampler: Hamiltonian Monte Carlo (to sample hidden nodes)
 
 
 ```julia
@@ -88,10 +93,8 @@ Below is a list of files containing MCMC samples for variables of interest.
 ### example(b): fully-connected neural networks with user-defined relationship between hidden nodes and observed trait
 - number of hidden nodes: 2
 - nonlinear function (to define relationship between hidden nodes and observed trait): y = sqrt(x1^2 / (x1^2 + x2^2))
-- activation function: not allowed!
+- Bayesian model: multiple independent single-trait BayesC (to sample marker effects)
 - sampler: Matropolis-Hastings (to sample hidden nodes)
-- bayesian model: multiple independent single-trait BayesC (to sample marker effects)
-
 
 ```julia
 # Step 1: Load packages
@@ -120,13 +123,12 @@ accuruacy  = cor(results[!,:EBV],results[!,:bv1])
 
 ### example(c): partial-connected neural networks
 - number of hidden nodes: 3
-- nonlinear function (to define relationship between hidden nodes and observed trait): y = sqrt(x1^2 / (x1^2 + x2^2 + x3^2))
-- activation function: not allowed!
-- sampler: Hamiltonian Monte Carlo (to sample hidden nodes)
-- bayesian model (to sample marker effects): 
+- nonlinear function (to define relationship between hidden nodes and observed trait): tanh
+- Bayesian model (to sample marker effects): 
   - genotype group 1: single-trait BayesA
   - genotype group 2: single-trait BayesB
   - genotype group 3: single-trait BayesC
+- sampler: Hamiltonian Monte Carlo (to sample hidden nodes)
 
 
 ```julia
@@ -160,38 +162,13 @@ accuruacy  = cor(results[!,:EBV],results[!,:bv1])
 ### example(d): partial-connected neural networks with user-defined relationship between hidden nodes and observed trait
 - number of hidden nodes: 3
 - nonlinear function (to define relationship between hidden nodes and observed trait): y = sqrt(x1^2 / (x1^2 + x2^2 + x3^2))
-- activation function: not allowed!
 - sampler: Matropolis-Hastings (to sample hidden nodes)
-- bayesian model (to sample marker effects): 
-  - genotype group 1: single-trait BayesA
-  - genotype group 2: single-trait BayesB
-  - genotype group 3: single-trait BayesC
 
+Code are the same as example(c), except:
 ```julia
-# Step 1: Load packages
-using JWAS,DataFrames,CSV,Statistics,JWAS.Datasets
-
-# Step 2: Read data
-phenofile   = dataset("phenotypes.csv")
-genofile1   = dataset("genotypes_group1.csv")
-genofile2   = dataset("genotypes_group2.csv")
-genofile3   = dataset("genotypes_group3.csv")
-
-phenotypes    = CSV.read(phenofile,DataFrame,delim = ',',header=true,missingstrings=["NA"])
-geno1  = get_genotypes(genofile1,separator=',',method="BayesA");
-geno2  = get_genotypes(genofile2,separator=',',method="BayesB");
-geno3  = get_genotypes(genofile3,separator=',',method="BayesC");
-
 # Step 3: Build Model Equations
 pig_growth(x1,x2,x3) = sqrt(x1^2 / (x1^2 + x2^2 + x3^2))
 model_equation = "y1 = intercept + geno1 + geno2 + geno3";
 model = build_model(model_equation,
 		    nonlinear_function=pig_growth)
-
-# Step 4: Run Analysis
-out = runMCMC(model, phenotypes);
-
-# Step 5: Check Accuruacy
-results    = innerjoin(out["EBV_NonLinear"], phenotypes, on = :ID)
-accuruacy  = cor(results[!,:EBV],results[!,:bv1])
 ```
