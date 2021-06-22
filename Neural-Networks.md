@@ -93,31 +93,15 @@ Below is a list of files containing MCMC samples for variables of interest.
 ### example(b): fully-connected neural networks with user-defined relationship between hidden nodes and observed trait
 - number of hidden nodes: 2
 - nonlinear function (to define relationship between hidden nodes and observed trait): y = sqrt(x1^2 / (x1^2 + x2^2))
-- Bayesian model: multiple independent single-trait BayesC (to sample marker effects)
 - sampler: Matropolis-Hastings (to sample hidden nodes)
 
+Code are the same as example(a), except:
 ```julia
-# Step 1: Load packages
-using JWAS,DataFrames,CSV,Statistics,JWAS.Datasets
-
-# Step 2: Read data
-phenofile  = dataset("phenotypes.csv")
-genofile   = dataset("genotypes.csv")
-phenotypes = CSV.read(phenofile,DataFrame,delim = ',',header=true,missingstrings=["NA"])
-genotypes  = get_genotypes(genofile,separator=',',method="BayesC");
-
 # Step 3: Build Model Equations
 pig_growth(x1,x2) = sqrt(x1^2 / (x1^2 + x2^2))
 model_equation  ="y1 = intercept + genotypes"
 model = build_model(model_equation,
                     nonlinear_function=pig_growth);
-
-# Step 4: Run Analysis
-out   = runMCMC(model,phenotypes);
-
-# Step 5: Check Accuruacy
-results    = innerjoin(out["EBV_NonLinear"], phenotypes, on = :ID)
-accuruacy  = cor(results[!,:EBV],results[!,:bv1])
 ```
 
 
