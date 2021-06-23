@@ -31,9 +31,9 @@ geno3      = get_genotypes(genofile3,separator=',',method="BayesC");
 
 # Step 3: Build Model Equations
 
-model_equation  ="y1 = intercept + x1 + x2 + x2*x3 + ID + dam + genotypes1 + genotypes2
-                  y2 = intercept + x1 + x2 + ID + genotypes1 + genotypes2
-                  y3 = intercept + x1 + ID + genotypes1 + genotypes2";
+model_equation  ="y1 = intercept + x1 + x2 + x2*x3 + ID + dam + geno1 + geno2
+                  y2 = intercept + x1 + x2 + ID + geno1 + geno2
+                  y3 = intercept + x1 + ID + geno1 + geno2";
 model = build_model(model_equation);
 
 # Step 4: Set Factors or Covariates
