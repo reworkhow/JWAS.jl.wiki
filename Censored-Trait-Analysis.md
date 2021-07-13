@@ -1,19 +1,60 @@
 Censored traits are allowed if the upper bounds are provided as an array in the argument `censored_trait`, and lower bounds are provided as responses (phenotypes). 
 
 
+
+## Data Simulation
+<div id="sim" />
+
+Below we will convert a continuous trait "y1" to a censored trait by setting a phenotypic value (e.g.,y11) to a range [y11-5,y11+5]. This is only used to demonstrate censored trait analysis using JWAS.
+
 ```julia
-using DataFrames,JWAS
-phenotypes = DataFrame( id          = [1:1:36;], 
-                        herd        = repeat(["ABCD","DFGH","HFRN"], inner=12),
-                        lower_bound = repeat([200,205,210,215,300,305,310,315,400,405,-Inf,415].-30, outer=3),
-                        upper_bound = repeat([200,205,210,215,300,305,310,315,400,405,410,Inf], outer=3))
+using JWAS,DataFrames,CSV,Statistics,JWAS.Datasets
+
+phenofile  = dataset("phenotypes.csv")
+phenotypes = CSV.read(phenofile,DataFrame,delim = ',',header=true,missingstrings=["NA"])
+phenotypes[!, lower_bound] .= phenotypes[!, :y1] - 5.0
+phenotypes[!, upper_bound] .= phenotypes[!, :y1] + 5.0
+```
+
+## Univariate Linear Mixed Model (Genomic data)
+<div id="ct_g" />
+
+```julia
+# Step 1: Load packages
+using JWAS,DataFrames,CSV,Statistics,JWAS.Datasets
+
+# Step 2: Read data 
+pedfile    = dataset("pedigree.csv")
+genofile   = dataset("genotypes.csv")
+pedigree   = get_pedigree(pedfile,separator=",",header=true);
+genotypes  = get_genotypes(genofile,separator=',',method="BayesC");
 first(phenotypes,5)
 
-model_equation = "lower_bound = herd + id"
+# Step 3: Build Model Equations
+
+model_equation  ="lower_bound = intercept + x1 + x2 + x2*x3 + ID + dam + genotypes"
 model = build_model(model_equation);
 
-out1=runMCMC(model,phenotypes,censored_trait=phenotypes[!,:upper_bound]);
+# Step 4: Set Factors or Covariates
+set_covariate(model,"x1");
+
+# Step 5: Set Random or Fixed Effects
+set_random(model,"x2");
+set_random(model,"ID dam",pedigree);
+
+# Step 6: Run Analysis
+out=runMCMC(model,phenotypes,censored_trait=phenotypes[!,:upper_bound]);
+
+# Step 7: Check Accuruacy
+results    = innerjoin(out["EBV_y1"], phenotypes, on = :ID) 
+accuruacy  = cor(results[!,:EBV],results[!,:bv1])
 ```
+
+## Univariate Linear Additive Genetic Model
+<div id="st_g" />
+
+To run analysis without genomic data, just remove "genotypes" in the model_equation from the script above.
+
 
 If you have observations without upper or lower bounds, you can have them in your phenotype file as
 ```
