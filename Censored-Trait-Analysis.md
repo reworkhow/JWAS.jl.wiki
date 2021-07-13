@@ -5,15 +5,15 @@ Censored traits are allowed if the upper bounds are provided as an array in the 
 ## Data Simulation
 <div id="sim" />
 
-Below we will convert a continuous trait "y1" to a censored trait by setting a phenotypic value (e.g.,y11) to a range [y11-5,y11+5]. This is only used to demonstrate censored trait analysis using JWAS.
+Below we will convert a continuous trait "y1" to a censored trait by setting a phenotypic value (e.g.,y11) to a range [y11 - 0.5,y11 + 0.5]. This is only used to demonstrate censored trait analysis using JWAS.
 
 ```julia
 using JWAS,DataFrames,CSV,Statistics,JWAS.Datasets
 
 phenofile  = dataset("phenotypes.csv")
 phenotypes = CSV.read(phenofile,DataFrame,delim = ',',header=true,missingstrings=["NA"])
-phenotypes[!, :lower_bound] .= phenotypes[!, :y1] .- 5.0
-phenotypes[!, :upper_bound] .= phenotypes[!, :y1] .+ 5.0
+phenotypes[!, :lower_bound] .= phenotypes[!, :y1] .- 0.5
+phenotypes[!, :upper_bound] .= phenotypes[!, :y1] .+ 0.5
 ```
 
 ## Univariate Linear Mixed Model (Genomic data)
