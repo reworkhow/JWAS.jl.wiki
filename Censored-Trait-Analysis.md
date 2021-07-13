@@ -46,7 +46,7 @@ set_random(model,"ID dam",pedigree);
 out=runMCMC(model,phenotypes,censored_trait=phenotypes[!,:upper_bound]);
 
 # Step 7: Check Accuruacy
-results    = innerjoin(out["EBV_y1"], phenotypes, on = :ID) 
+results    = innerjoin(out["EBV_lower_bound"], phenotypes, on = :ID) 
 accuruacy  = cor(results[!,:EBV],results[!,:bv1])
 ```
 
