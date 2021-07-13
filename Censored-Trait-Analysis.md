@@ -12,8 +12,8 @@ using JWAS,DataFrames,CSV,Statistics,JWAS.Datasets
 
 phenofile  = dataset("phenotypes.csv")
 phenotypes = CSV.read(phenofile,DataFrame,delim = ',',header=true,missingstrings=["NA"])
-phenotypes[!, lower_bound] .= phenotypes[!, :y1] - 5.0
-phenotypes[!, upper_bound] .= phenotypes[!, :y1] + 5.0
+phenotypes[!, :lower_bound] .= phenotypes[!, :y1] .- 5.0
+phenotypes[!, :upper_bound] .= phenotypes[!, :y1] .+ 5.0
 ```
 
 ## Univariate Linear Mixed Model (Genomic data)
