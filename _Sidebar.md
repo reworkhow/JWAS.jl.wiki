@@ -24,6 +24,8 @@
 
  [single trait and multiple trait GBLUP by providing the relationship matrix directly](single-trait-and-multiple-trait-GBLUP-by-providing-the-relationship-matrix-directly)
 
+ [User-defined Prediction Equation](User-defined-Prediction-Equation)
+
  [Description of Mixed Effects Model](Description-of-Mixed-Effects-Model)
 
  [Quality Control of Genotypes](Quality-Control-of-Genotypes)
