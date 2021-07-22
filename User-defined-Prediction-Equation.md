@@ -4,8 +4,14 @@ Predicted values for individuals of interest can be obtained based on a user-def
 
 > Genetic values including effects defined with genotype and pedigree information are returned if prediction_equation=false, defaulting to `false`.
 
-In the example below, 
+In the example below, `prediction_equation` is used and predicted values for individuals of interest is obtained as 
+```
+y1:intercept + y1:x1 + y1:x2 + y1:x2 + y1:x2*x3 +y1:ID + y1:dam + y1:genotypes
+```
 
+MCMC samples from the posterior distribution of predicted values are saved in `MCMC_samples_EBV_y1.txt`, and estimated predicted values are saved in `EBV_y1.txt`.
+
+## Example
 ```julia
 # Step 1: Load packages
 using JWAS,DataFrames,CSV,Statistics,JWAS.Datasets
@@ -32,9 +38,5 @@ set_random(model,"x2");
 set_random(model,"ID dam",pedigree);
 
 # Step 6: Run Analysis
-out=runMCMC(model,phenotypes,prediction_equation="y1:intercept + y1:x1 + y1:x2 + y1:x2 + y1:x2*x3 +y1:ID + y1:dam");
-
-# Step 7: Check Accuruacy
-results    = innerjoin(out["EBV_y1"], phenotypes, on = :ID) 
-accuruacy  = cor(results[!,:EBV],results[!,:bv1])
+out=runMCMC(model,phenotypes,prediction_equation="y1:intercept + y1:x1 + y1:x2 + y1:x2 + y1:x2*x3 +y1:ID + y1:dam + y1:genotypes");
 ```
