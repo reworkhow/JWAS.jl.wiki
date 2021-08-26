@@ -28,7 +28,7 @@ set_random(model,"x2");
 set_random(model,"ID dam",pedigree);
 
 # Step 6: Run Analysis
-# If `causal_structure` is provided, e.g., causal_structure = [0.0 0.0 0.0;1.0 0.0 0.0;1.0 0.0 0.0] (column index affacts row index) for
+# If `causal_structure` is provided, e.g., causal_structure = [0.0 0.0 0.0;1.0 0.0 0.0;1.0 0.0 0.0] (column index affects row index) for
 # trait 1 -> trait 2 and trait 1 -> trait 3, phenotypic causal networks will be incorporated using structure equation models.
 my_structure = [0.0 0.0 0.0
                 1.0 0.0 0.0
