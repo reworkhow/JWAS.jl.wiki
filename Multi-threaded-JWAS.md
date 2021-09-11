@@ -1,0 +1,1 @@
+For NN-Bayes, multiple single trait
