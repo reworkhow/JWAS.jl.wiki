@@ -46,3 +46,5 @@
  [Package Development](Package-Development)	
 
  [Julia pitfall](Julia-pitfall)
+
+[Multi-thread](Multi-threaded-JWAS)
