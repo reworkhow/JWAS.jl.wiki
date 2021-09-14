@@ -2,7 +2,7 @@
 
 The flexibility of NNBayes can be demonstrated below. NNBayes can fit fully-connected neural networks ((a),(b)), or partial-connected neural networks ((c),(d)). Also, the relationship between hidden nodes and observed trait can be based on the activation function ((a),(c)), or defined by a user-defined function ((b),(d)). 
 
-![](https://github.com/reworkhow/JWAS.jl/blob/BayesNN/src/4.Datasets/src/wiki_full_vs_partial.png)
+![](https://github.com/reworkhow/JWAS.jl/blob/omics/src/4.Datasets/src/wiki_full_vs_partial.png)
 
 The code to perform different neural networks is summarized below:
 
@@ -114,6 +114,7 @@ model = build_model(model_equation,
   - genotype group 3: single-trait BayesC
 - sampler: Hamiltonian Monte Carlo (to sample hidden nodes)
 
+![](https://github.com/reworkhow/JWAS.jl/blob/omics/src/4.Datasets/src/partial_example.png)
 
 ```julia
 # Step 1: Load packages
