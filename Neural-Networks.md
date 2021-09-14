@@ -160,7 +160,7 @@ model = build_model(model_equation,
 
 # Multi-threaded parallelism
 
-For NN-Bayes, by default, multiple single-trait models will be used with multi-threaded parallelism. Usually, the speed will be about 3 times faster than the single thread.
+In NN-Bayes, by default, multiple single-trait models will be used with multi-threaded parallelism. Usually, the speed will be about 3 times faster than the single thread.
 
 The number of execution threads is controlled by using the -t/--threads command line argument (requires at least Julia 1.5). 
 
