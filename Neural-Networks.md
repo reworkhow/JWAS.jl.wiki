@@ -157,3 +157,16 @@ model_equation = "y1 = intercept + geno1 + geno2 + geno3";
 model = build_model(model_equation,
 		    nonlinear_function=pig_growth)
 ```
+
+# Multi-threaded parallelism
+
+For NN-Bayes, by default, multiple single-trait models will be used with multi-threaded parallelism. Usually, the speed will be about 3 times faster than the single thread.
+
+The number of execution threads is controlled by using the -t/--threads command line argument (requires at least Julia 1.5). 
+
+For example, to start Julia with 4 threads:
+```
+julia --threads 4
+```
+
+If you're using Juno via IDE like Atom, all threads will be loaded automatically. You can check the number of threads by `Threads.nthreads()`.
