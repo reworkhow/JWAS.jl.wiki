@@ -30,6 +30,9 @@
 
  [Quality Control of Genotypes](Quality-Control-of-Genotypes)
 
+ [Multi-threaded Parallelism](Multi-threaded-parallelism)
+
+
 # FAQ	
 
  [Frequently Asked Questions](Frequently-Asked-Questions)	
