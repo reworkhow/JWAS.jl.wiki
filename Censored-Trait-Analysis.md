@@ -57,7 +57,7 @@ set_random(model,"x2");
 set_random(model,"ID dam",pedigree);
 
 # Step 6: Run Analysis
-out=runMCMC(model,phenotypes,censored_trait=phenotypes[!,:upper_bound]);
+out=runMCMC(model,phenotypes,censored_trait=phenotypes[!,:upper_bound],double_precision=true);
 
 # Step 7: Check Accuruacy
 results    = innerjoin(out["EBV_lower_bound"], phenotypes, on = :ID) 
