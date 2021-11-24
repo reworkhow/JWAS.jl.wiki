@@ -70,7 +70,7 @@ accuruacy  = cor(results[!,:EBV],results[!,:bv1])
 To run analysis without genomic data, just remove "genotypes" in the model_equation from the script above.
 
 
-If you have observations without upper or lower bounds, you can have them in your phenotype file as
+Note that if you have observations without upper or lower bounds, you can have them in your phenotype file as
 ```
 lower_bound, upper_bound
 120,Inf
