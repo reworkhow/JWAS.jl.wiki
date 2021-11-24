@@ -28,6 +28,8 @@ phenotypes[phenotypes[!, :y1] .> 2.0,:upper_bound] .= Inf;
 phenotypes[phenotypes[!, :y1] .> 2.0,:lower_bound] .= 2.0;
 phenotypes[phenotypes[!, :y1] .< -3.0,:upper_bound].= -3.0;
 phenotypes[phenotypes[!, :y1] .< -3.0,:lower_bound].= -Inf;
+
+phenotypes[!,[:lower_bound,:upper_bound]]
 ```
 
 ## Univariate Linear Mixed Model (Genomic data)
