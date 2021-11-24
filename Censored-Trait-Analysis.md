@@ -20,14 +20,14 @@ using JWAS,DataFrames,CSV,Statistics,JWAS.Datasets
 phenofile  = dataset("phenotypes.csv")
 phenotypes = CSV.read(phenofile,DataFrame,delim = ',',header=true,missingstrings=["NA"])
 
-phenotypes[!, :lower_bound] .= round.(phenotypes[!, :y1],digits=2)
-phenotypes[!, :upper_bound] .= round.(phenotypes[!, :y1],digits=2)
-phenotypes[0.0 .< phenotypes[!, :y1] .< 1.0, :upper_bound] .= phenotypes[0.0 .< phenotypes[!, :y1] .< 1.0, :y1] .+ 0.5
-phenotypes[0.0 .< phenotypes[!, :y1] .< 1.0, :lower_bound] .= phenotypes[0.0 .< phenotypes[!, :y1] .< 1.0, :y1] .- 0.5
-phenotypes[phenotypes[!, :y1] .> 2.0,:upper_bound] .= Inf
-phenotypes[phenotypes[!, :y1] .> 2.0,:lower_bound] .= 2.0
-phenotypes[phenotypes[!, :y1] .< -3.0,:upper_bound].= -3.0
-phenotypes[phenotypes[!, :y1] .< -3.0,:lower_bound].= -Inf
+phenotypes[!, :lower_bound] .= round.(phenotypes[!, :y1],digits=2);
+phenotypes[!, :upper_bound] .= round.(phenotypes[!, :y1],digits=2);
+phenotypes[0.0 .< phenotypes[!, :y1] .< 1.0, :upper_bound] .= phenotypes[0.0 .< phenotypes[!, :y1] .< 1.0, :y1] .+ 0.5;
+phenotypes[0.0 .< phenotypes[!, :y1] .< 1.0, :lower_bound] .= phenotypes[0.0 .< phenotypes[!, :y1] .< 1.0, :y1] .- 0.5;
+phenotypes[phenotypes[!, :y1] .> 2.0,:upper_bound] .= Inf;
+phenotypes[phenotypes[!, :y1] .> 2.0,:lower_bound] .= 2.0;
+phenotypes[phenotypes[!, :y1] .< -3.0,:upper_bound].= -3.0;
+phenotypes[phenotypes[!, :y1] .< -3.0,:lower_bound].= -Inf;
 ```
 
 ## Univariate Linear Mixed Model (Genomic data)
