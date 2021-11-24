@@ -22,8 +22,8 @@ phenotypes = CSV.read(phenofile,DataFrame,delim = ',',header=true,missingstrings
 
 phenotypes[!, :lower_bound] .= phenotypes[!, :y1]
 phenotypes[!, :upper_bound] .= phenotypes[!, :y1]
-phenotypes[0.0 .< phenotypes[!, :y1] .< 1.0, :upper_bound] .= phenotypes[0.0 .< phenotypes[!, :y1] .< 1.0, :y1] .- 0.5
-phenotypes[0.0 .< phenotypes[!, :y1] .< 1.0, :lower_bound] .= phenotypes[0.0 .< phenotypes[!, :y1] .< 1.0, :y1] .+ 0.5
+phenotypes[0.0 .< phenotypes[!, :y1] .< 1.0, :upper_bound] .= phenotypes[0.0 .< phenotypes[!, :y1] .< 1.0, :y1] .+ 0.5
+phenotypes[0.0 .< phenotypes[!, :y1] .< 1.0, :lower_bound] .= phenotypes[0.0 .< phenotypes[!, :y1] .< 1.0, :y1] .- 0.5
 phenotypes[phenotypes[!, :y1] .> 2.0,:upper_bound] .= Inf
 phenotypes[phenotypes[!, :y1] .> 2.0,:lower_bound] .= 2.0
 phenotypes[phenotypes[!, :y1] .< -3.0,:upper_bound].= -3.0
