@@ -19,7 +19,7 @@ NN-LMM can also incorporate intermediate omics features (e.g., gene expression l
 ![](https://github.com/reworkhow/JWAS.jl/blob/omics/src/4.Datasets/src/omics_example.png)
 
 
-## Single-trait Bayesian Neural Networks: Genotype -> phenotye (no omics data)
+## Bayesian Neural Networks: Genotype -> Phenotye (no omics data)
 <div id="st_g" />
 
 ### example(a): fully-connected neural networks
@@ -98,7 +98,7 @@ Below is a list of files containing MCMC samples for variables of interest.
 
 
 
-## Single-trait Bayesian Neural Networks with Intermediate Omics Data: Genotype -> Omics -> Phenotype (complete/incomplete omics data)
+## Bayesian Neural Networks with Intermediate Omics Data: Genotype -> Omics -> Phenotype (complete/incomplete omics data)
 <div id="st_g" />
 
 * The intermediate omics features should be in the same file as phenotypes. In this example, the "phenotypes.csv" file contains one column for the phenotype named "y1", and two columns for the omics features named "y2" and "y3". 
