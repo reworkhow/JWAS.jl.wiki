@@ -1,6 +1,12 @@
-# Bayesian Neural Networks
+# Extend Linear Mixed Model to Neural Networks (NN-LMM)
 
-The flexibility of NNBayes can be demonstrated below. NNBayes can fit fully-connected neural networks ((a),(b)), or partial-connected neural networks ((c),(d)). Also, the relationship between hidden nodes and observed trait can be based on the activation function ((a),(c)), or defined by a user-defined function ((b),(d)). 
+We proposed a new approach named NN-LMM to extended linear mixed model (LMM) to nonlinear neural networks (NN). This model is able to incorporate intermediate omics data such as gene expression levels. More details can be found in our papers:
+
+> * Tianjing Zhao, Jian Zeng, and Hao Cheng. Extend Mixed Models to Multi-layer Neural Networks for Genomic Prediction Including Intermediate Omics Data, bioRxiv 2021.12.10.472186; https://doi.org/10.1101/2021.12.10.472186. 
+> * Tianjing Zhao, Rohan Fernando, and Hao Cheng. Interpretable artificial neural networks incorporating Bayesian alphabet models for genome-wide prediction and association studies, G3 Genes|Genomes|Genetics, 2021; jkab228, https://doi.org/10.1093/g3journal/jkab228
+
+
+The flexibility of NN-LMM can be demonstrated below. NN-LMM can fit fully-connected neural networks ((a),(b)), or partial-connected neural networks ((c),(d)). Also, the relationship between hidden nodes and observed trait can be based on activation functions ((a),(c)), or defined by a user-defined function ((b),(d)).
 
 ![](https://github.com/reworkhow/JWAS.jl/blob/omics/src/4.Datasets/src/wiki_full_vs_partial.png)
 
@@ -8,8 +14,12 @@ The code to perform different neural networks is summarized below:
 
 ![](https://github.com/reworkhow/JWAS.jl/blob/BayesNN/src/4.Datasets/src/wiki_code_example.png)
 
+NN-LMM can also incorporate intermediate omics features (e.g., gene expression levels). In below example, for an individual, the gene expression levels of the first two genes are 0.9 and 0.1, respectively, and the gene expression level of the last gene is missing to be sampled. The missing patterns of gene expression levels can be different for different individuals.
 
-## Single-trait Bayesian Neural Networks (Genomic data)
+![](https://github.com/reworkhow/JWAS.jl/blob/omics/src/4.Datasets/src/omics_example.png)
+
+
+## Single-trait Bayesian Neural Networks: Genotype -> phenotye (no omics data)
 <div id="st_g" />
 
 ### example(a): fully-connected neural networks
@@ -85,6 +95,39 @@ Below is a list of files containing MCMC samples for variables of interest.
 |MCMC_samples_neural_networks_bias_and_weights.txt.  | MCMC samples from the posterior distribution of bias of observed trait and weights between hidden nodes and observed trait|
 |MCMC_samples_pi_genotypes.txt                       | MCMC samples from the posterior distribution of pi for all hidden nodes                                          |
 |MCMC_samples_residual_variance.txt                  |  MCMC samples from the posterior distribution of residual variance-covariance for all hidden nodes |
+
+
+
+## Single-trait Bayesian Neural Networks with Intermediate Omics Data: Genotype -> Omics -> Phenotype (complete/incomplete omics data)
+<div id="st_g" />
+
+* The intermediate omics features should be in the same file as phenotypes. In this example, the "phenotypes.csv" file contains one column for the phenotype named "y1", and two columns for the omics features named "y2" and "y3". 
+* Just simply indicate the named of the omics features in the `build_model()` function. In this example, we have `latent_traits=["y2","y3"]`.
+* If there are many omics features (e.g., 1000), you can avoid printing the model information in the `runMCMC()` function by setting `printout_model_info=false`.
+* missing omics data is allowed. Just make sure the missings are recognized in Julia. For example, if the missing values are "NA" in your raw data, then you can set `missingstrings=["NA"]` in the `CSV.read()` function. Then thouse NA will be transferred to `missing` elements in Julia. 
+* You may want to set missing values manually, for example, set the phenotypes for individuals in testing dataset as missing. In julia, you should first change the type of that column to allow missing, e.g., `phenotypes[!,:y1] =  convert(Vector{Union{Missing,Float64}}, phenotypes[!,:y1])`. Then you can set missing values manually, e.g., `phenotypes[1:2,:y1] .= missing` sets the values for first two rows in column named y1 as missing.
+
+
+```julia
+# Step 1: Load packages
+using JWAS,DataFrames,CSV,Statistics,JWAS.Datasets
+
+# Step 2: Read data
+phenofile  = dataset("phenotypes.csv")
+genofile   = dataset("genotypes.csv")
+phenotypes = CSV.read(phenofile,DataFrame,delim = ',',header=true,missingstrings=["NA"]). #should include omcis data!
+genotypes  = get_genotypes(genofile,separator=',',method="BayesC")
+
+# Step 3: Build Model Equations
+model_equation  ="y1 = intercept + genotypes"
+model = build_model(model_equation,
+		    num_hidden_nodes=2,
+                    latent_traits=["y2","y3"],
+		    nonlinear_function="tanh")
+
+# Step 4: Run Analysis
+out = runMCMC(model,phenotypes,chain_length=100,printout_model_info=false)
+```
 
 
 
