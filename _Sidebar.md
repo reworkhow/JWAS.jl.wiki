@@ -12,7 +12,7 @@
 
  [Censored Trait Analysis](Censored-Trait-Analysis)
 
- [Neural Networks (NN-LMM)](Neural-Networks)
+ [Neural Networks (NN-LMM)](Neural-Networks (NN-LMM))
 
  [Multi-class Bayesian Analysis](Multiclass-Bayesian-analysis)
 
