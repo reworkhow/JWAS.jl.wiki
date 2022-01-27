@@ -106,6 +106,7 @@ Below is a list of files containing MCMC samples for variables of interest.
 * If there are many omics features (e.g., 1000), you can avoid printing the model information in the `runMCMC()` function by setting `printout_model_info=false`.
 * missing omics data is allowed. Just make sure the missings are recognized in Julia. For example, if the missing values are "NA" in your raw data, then you can set `missingstrings=["NA"]` in the `CSV.read()` function. Then thouse NA will be transferred to `missing` elements in Julia. 
 * You may want to set missing values manually, for example, set the phenotypes for individuals in testing dataset as missing. In julia, you should first change the type of that column to allow missing, e.g., `phenotypes[!,:y1] =  convert(Vector{Union{Missing,Float64}}, phenotypes[!,:y1])`. Then you can set missing values manually, e.g., `phenotypes[1:2,:y1] .= missing` sets the values for first two rows in column named y1 as missing.
+* To include residual (e.g. not mediated by other omics features) polygenic component, you can an additional hidden node in the middle layer, whose covariance matrix is defined by pedigree. This can be easily achieved via the partial-connected neural network.
 
 
 ```julia
