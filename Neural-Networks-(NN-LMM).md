@@ -21,6 +21,7 @@ NN-LMM can also incorporate intermediate omics features (e.g., gene expression l
 
 ## Bayesian Neural Networks: Genotype -> Phenotye (no omics data)
 <div id="st_g" />
+* Note, please center your phenotype to have zero mean.
 
 ### example(a): fully-connected neural networks
 - nonlinear function (to define relationship between hidden nodes and observed trait): tanh (other supported activation functions: "sigmoid", "relu", "leakyrelu", "linear")
