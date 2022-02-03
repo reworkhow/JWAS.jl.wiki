@@ -107,7 +107,7 @@ Below is a list of files containing MCMC samples for variables of interest.
 * missing omics data is allowed. Just make sure the missings are recognized in Julia. For example, if the missing values are "NA" in your raw data, then you can set `missingstrings=["NA"]` in the `CSV.read()` function. Then thouse NA will be transferred to `missing` elements in Julia. 
 * You may want to set missing values manually, for example, set the phenotypes for individuals in testing dataset as missing. In julia, you should first change the type of that column to allow missing, e.g., `phenotypes[!,:y1] =  convert(Vector{Union{Missing,Float64}}, phenotypes[!,:y1])`. Then you can set missing values manually, e.g., `phenotypes[1:2,:y1] .= missing` sets the values for first two rows in column named y1 as missing.
 * To include residual (e.g. not mediated by other omics features) polygenic component, you can an additional hidden node in the middle layer, whose covariance matrix is defined by pedigree. This can be easily achieved via the partial-connected neural network.
-
+* For the testing individuals (i.e., individuals without phenotype), if the testing individual have omics data, then incorporating those individuals in analysis will help to estimate marker effects. But if testing individuals only have genotype data, we cannot include them in our analysis. Instead, we can calculate the EBV once we have estimated the marker effects and neural network weights.
 
 ```julia
 # Step 1: Load packages
@@ -214,3 +214,5 @@ julia --threads 4
 ```
 
 If you're using Juno via IDE like Atom, all threads will be loaded automatically. You can check the number of threads by `Threads.nthreads()`.
+
+
