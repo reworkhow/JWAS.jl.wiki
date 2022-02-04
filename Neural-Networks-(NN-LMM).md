@@ -135,7 +135,13 @@ out = runMCMC(model,phenotypes,chain_length=100,printout_model_info=false)
 ### example(o2): NN-LMM Omics: includes a residual that is not mediated by other omics features
 This can be done by adding an extra hidden node, e.g.,`insertcols!(phenotypes, 5, :residual => missing)`. For all individuals, this extra hidden node will be treated as unknown to be sampled.
 
+The example for fully-connected neural network and partial-connected neural network:
+
 ![](https://github.com/reworkhow/JWAS.jl/blob/omics/src/4.Datasets/src/wiki_omics_residual.png)
+
+
+For partial-connected neural network:
+
 
 ```julia
 # Step 1: Load packages
@@ -159,6 +165,38 @@ model = build_model(model_equation,
 # Step 4: Run Analysis
 out = runMCMC(model,phenotypes,chain_length=3,printout_model_info=false)
 ```
+
+
+```
+# Step 1: Load packages
+using JWAS,DataFrames,CSV,Statistics,JWAS.Datasets
+
+# Step 2: Read data
+phenofile   = dataset("phenotypes.csv")
+genofile1   = dataset("genotypes_group1.csv")
+genofile2   = dataset("genotypes_group2.csv")
+genofile3   = dataset("GRM.csv")
+
+phenotypes = CSV.read(phenofile,DataFrame,delim = ',',header=true,missingstrings=["NA"])
+insertcols!(phenotypes, 5, :residual => missing)  #add one column named "residual" with missing values, position is the 5th column in phenotypes
+phenotypes[!,:residual] = convert(Vector{Union{Missing,Float64}}, phenotypes[!,:residual]) #transform the datatype is required for Julia
+phenotypes
+
+geno1  = get_genotypes(genofile1,separator=',',method="BayesA");
+geno2  = get_genotypes(genofile2,separator=',',method="BayesC");
+geno3  = get_genotypes(genofile3,separator=',',header=false,method="GBLUP");
+
+# Step 3: Build Model Equations
+model_equation = "y1 = intercept + geno1 + geno2 + geno3";
+model = build_model(model_equation,
+					num_hidden_nodes=3,
+		            nonlinear_function="tanh",
+					latent_traits=["y3","y2","residual"])
+
+# Step 4: Run Analysis
+out = runMCMC(model, phenotypes, chain_length=3,printout_model_info=false);
+```
+
 
 ### example(o3): NN-LMM Omics: partially connected NN
 
