@@ -160,6 +160,36 @@ model = build_model(model_equation,
 out = runMCMC(model,phenotypes,chain_length=3,printout_model_info=false)
 ```
 
+### example(o3): NN-LMM Omics: partially connected NN
+
+For example, SNP group1 only affect omics1, and SNP group2 only affect omics2
+
+![](https://github.com/reworkhow/JWAS.jl/blob/omics/src/4.Datasets/src/wiki_partial_omics.png)
+```
+# Step 1: Load packages
+using JWAS,DataFrames,CSV,Statistics,JWAS.Datasets
+
+# Step 2: Read data
+phenofile   = dataset("phenotypes.csv")
+genofile1   = dataset("genotypes_group1.csv")
+genofile2   = dataset("genotypes_group2.csv")
+
+phenotypes = CSV.read(phenofile,DataFrame,delim = ',',header=true,missingstrings=["NA"])
+geno1  = get_genotypes(genofile1,separator=',',method="BayesA");
+geno2  = get_genotypes(genofile2,separator=',',method="BayesC");
+
+# Step 3: Build Model Equations
+model_equation = "y1 = intercept + geno1 + geno2";  #y1 is the phenotype
+model = build_model(model_equation,
+		    num_hidden_nodes=2,
+		    nonlinear_function="tanh",
+	            latent_traits=["y2","y3"]) #y2 and y3 are two omics features
+
+# Step 4: Run Analysis
+out = runMCMC(model, phenotypes, chain_length=100, printout_model_info=false);
+```
+
+
 
 ## More flexible usage:
 
