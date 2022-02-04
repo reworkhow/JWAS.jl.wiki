@@ -122,10 +122,10 @@ phenotypes = CSV.read(phenofile,DataFrame,delim = ',',header=true,missingstrings
 genotypes  = get_genotypes(genofile,separator=',',method="BayesC")
 
 # Step 3: Build Model Equations
-model_equation  ="y1 = intercept + genotypes"
+model_equation  ="y1 = intercept + genotypes" #y1 is the observed phenotype
 model = build_model(model_equation,
 		    num_hidden_nodes=2,
-                    latent_traits=["y2","y3"],
+                    latent_traits=["y2","y3"],  #y2 and y3 are two omics features
 		    nonlinear_function="tanh")
 
 # Step 4: Run Analysis
@@ -150,11 +150,11 @@ phenotypes[!,:residual] = convert(Vector{Union{Missing,Float64}}, phenotypes[!,:
 genotypes  = get_genotypes(genofile,separator=',',method="BayesC")
 
 # Step 3: Build Model Equations
-model_equation  ="y1 = intercept + genotypes"
+model_equation  ="y1 = intercept + genotypes"   #y1 is the observed phenotype
 model = build_model(model_equation,
-		            num_hidden_nodes=3,
-                    latent_traits=["y2","y3","residual"],
-		            nonlinear_function="tanh")
+		    num_hidden_nodes=3,
+                    latent_traits=["y2","y3","residual"],  #y2 and y3 are two omics features
+		    nonlinear_function="tanh")
 
 # Step 4: Run Analysis
 out = runMCMC(model,phenotypes,chain_length=3,printout_model_info=false)
