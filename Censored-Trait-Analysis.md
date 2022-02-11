@@ -79,7 +79,7 @@ lower_bound, upper_bound
 -Inf,130
 ```
 
-## Multi-trait Linear Mixed Model (Genomic data)
+## Multi-trait Linear Mixed Model (joint analysis of multiple continuous and censored traits)
 Data simulation:
 ```julia
 #simulate censored trait by following rules:
