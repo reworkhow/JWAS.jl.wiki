@@ -11,7 +11,14 @@
     In conclusion: **when testing speed, please check whether there exists zero vector/matrix**.
 
 
-
+2. reshape is reference, not copy.
+```julia
+a=[1,1,1]
+b=reshape(a,1,3)
+b[1]=999
+b
+a
+```
 
 
 
