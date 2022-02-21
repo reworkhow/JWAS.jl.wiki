@@ -40,6 +40,13 @@ results    = innerjoin(out["EBV_y3"], phenotypes, on = :ID)
 accuruacy  = cor(results[!,:EBV],results[!,:bv3])
 ```
 
+Note, user-defined inclusion probability can be set in the `Pi` argument in `get_genotypes()`. Below is an example for the restrictive model assuming any particular locus affects all three traits or none of them:
+```julia
+myPi=Dict([1.0; 1.0; 1.0]=>0.3,[0.0; 0.0; 0.0]=>0.7)
+genotypes  = get_genotypes(genofile,separator=',',method="BayesB",Pi=myPi, estimatePi = true);
+```
+
+
 ## Multivariate Linear Additive Genetic Model
 <div id="mt" />
 
