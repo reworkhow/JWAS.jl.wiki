@@ -47,7 +47,7 @@ model = build_model(model_equation,
 		    nonlinear_function="tanh");
 
 # Step 4: Run Analysis
-out=runMCMC(model,phenotypes); 
+out=runMCMC(model,phenotypes,chain_length=5000); 
 
 # Step 5: Check Accuruacy
 results    = innerjoin(out["EBV_NonLinear"], phenotypes, on = :ID) 
@@ -129,7 +129,11 @@ model = build_model(model_equation,
 		    nonlinear_function="tanh")
 
 # Step 4: Run Analysis
-out = runMCMC(model,phenotypes,chain_length=100,printout_model_info=false)
+out = runMCMC(model,phenotypes,chain_length=5000,printout_model_info=false)
+
+# Step 5: Check Accuruacy
+results    = innerjoin(out["EBV_NonLinear"], phenotypes, on = :ID)
+accuruacy  = cor(results[!,:EBV],results[!,:bv1])
 ```
 
 ### example(o2): NN-LMM Omics: includes a residual that is not mediated by other omics features
@@ -161,7 +165,11 @@ model = build_model(model_equation,
 		    nonlinear_function="tanh")
 
 # Step 4: Run Analysis
-out = runMCMC(model,phenotypes,chain_length=3,printout_model_info=false)
+out = runMCMC(model,phenotypes,chain_length=5000,printout_model_info=false)
+
+# Step 5: Check Accuruacy
+results    = innerjoin(out["EBV_NonLinear"], phenotypes, on = :ID)
+accuruacy  = cor(results[!,:EBV],results[!,:bv1])
 ```
 
 Example code for partial-connected neural network with residual:
