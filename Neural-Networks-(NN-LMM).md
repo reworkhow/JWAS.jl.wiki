@@ -118,7 +118,7 @@ using JWAS,DataFrames,CSV,Statistics,JWAS.Datasets
 # Step 2: Read data
 phenofile  = dataset("phenotypes.csv")
 genofile   = dataset("genotypes.csv")
-phenotypes = CSV.read(phenofile,DataFrame,delim = ',',header=true,missingstrings=["NA"]). #should include omcis data!
+phenotypes = CSV.read(phenofile,DataFrame,delim = ',',header=true,missingstrings=["NA"]) #should include omcis data!
 genotypes  = get_genotypes(genofile,separator=',',method="BayesC")
 
 # Step 3: Build Model Equations
