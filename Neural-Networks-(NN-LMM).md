@@ -199,7 +199,11 @@ model = build_model(model_equation,
 	            latent_traits=["y3","y2","residual"])
 
 # Step 4: Run Analysis
-out = runMCMC(model, phenotypes, chain_length=3,printout_model_info=false);
+out = runMCMC(model, phenotypes, chain_length=5000,printout_model_info=false);
+
+# Step 5: Check Accuruacy
+results    = innerjoin(out["EBV_NonLinear"], phenotypes, on = :ID)
+accuruacy  = cor(results[!,:EBV],results[!,:bv1])
 ```
 
 
