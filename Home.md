@@ -12,7 +12,7 @@
 
  [Censored Trait Analysis](Censored-Trait-Analysis)
 
- [Joint Analysis for Continuous, Censored and Categorical Traits](https://github.com/reworkhow/JWAS.jl/wiki/Joint-analysis-for-continuous,-censored-and-categorical-traits)
+ [Joint Analysis of Continuous, Censored and Categorical Traits](https://github.com/reworkhow/JWAS.jl/wiki/Joint-Analysis-of-Continuous,-Categorical,-and-Censored-Traits)
 
  [Neural Networks (NN-LMM)](https://github.com/reworkhow/JWAS.jl/wiki/Neural-Networks-(NN-LMM))
 
