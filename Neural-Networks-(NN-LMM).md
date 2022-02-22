@@ -8,15 +8,15 @@ We proposed a new approach named NN-LMM to extended linear mixed model (LMM) to 
 
 The flexibility of NN-LMM can be demonstrated below. NN-LMM can fit fully-connected neural networks ((a),(b)), or partial-connected neural networks ((c),(d)). Also, the relationship between hidden nodes and observed trait can be based on activation functions ((a),(c)), or defined by a user-defined function ((b),(d)).
 
-![](https://github.com/reworkhow/JWAS.jl/blob/omics/src/4.Datasets/src/wiki_full_vs_partial.png)
+![](https://github.com/zhaotianjing/figures/blob/main/wiki_full_vs_partial.png)
 
 The code to perform different neural networks is summarized below:
 
-![](https://github.com/reworkhow/JWAS.jl/blob/BayesNN/src/4.Datasets/src/wiki_code_example.png)
+![](https://github.com/zhaotianjing/figures/blob/main/wiki_code_example.png)
 
 NN-LMM can also incorporate intermediate omics features (e.g., gene expression levels). In below example, for an individual, the gene expression levels of the first two genes are 0.9 and 0.1, respectively, and the gene expression level of the last gene is missing to be sampled. The missing patterns of gene expression levels can be different for different individuals.
 
-![](https://github.com/reworkhow/JWAS.jl/blob/omics/src/4.Datasets/src/omics_example.png)
+![](https://github.com/zhaotianjing/figures/blob/main/omics_example.png)
 
 
 ## Bayesian Neural Networks: Genotype -> Phenotye (no omics data)
@@ -141,7 +141,7 @@ This can be done by adding an extra hidden node. For all individuals, this extra
 
 The example for fully-connected neural network and partial-connected neural network:
 
-![](https://github.com/reworkhow/JWAS.jl/blob/omics/src/4.Datasets/src/wiki_omics_residual.png)
+![](https://github.com/zhaotianjing/figures/blob/main/wiki_omics_residual.png)
 
 
 Example code for fully-connected neural network with residual:
@@ -237,7 +237,7 @@ model = build_model(model_equation,
   - genotype group 3: single-trait BayesC
 - sampler: Hamiltonian Monte Carlo (to sample hidden nodes)
 
-![](https://github.com/reworkhow/JWAS.jl/blob/omics/src/4.Datasets/src/partial_example.png)
+![](https://github.com/zhaotianjing/figures/blob/main/partial_example.png)
 
 ```julia
 # Step 1: Load packages
@@ -272,8 +272,8 @@ accuruacy  = cor(results[!,:EBV],results[!,:bv1])
 
 For example, SNP group1 only affect omics1, and SNP group2 only affect omics2
 
-![](https://github.com/reworkhow/JWAS.jl/blob/omics/src/4.Datasets/src/wiki_partial_omics.png)
-```
+![](https://github.com/zhaotianjing/figures/blob/main/wiki_partial_omics.png)
+```julia
 # Step 1: Load packages
 using JWAS,DataFrames,CSV,Statistics,JWAS.Datasets
 
@@ -295,6 +295,10 @@ model = build_model(model_equation,
 
 # Step 4: Run Analysis
 out = runMCMC(model, phenotypes, chain_length=100, printout_model_info=false);
+
+# Step 5: Check Accuruacy
+results    = innerjoin(out["EBV_NonLinear"], phenotypes, on = :ID)
+accuruacy  = cor(results[!,:EBV],results[!,:bv1])
 ```
 
 
