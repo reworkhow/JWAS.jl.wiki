@@ -104,7 +104,7 @@ genotypes  = get_genotypes(genofile,separator=',',method="BayesC");
 
 # Step 3: Build Model Equations
 model_equation  ="y1 = intercept + x1 + x2 + x2*x3 + ID + dam + genotypes
-                  y2 = intercept + x1 + ID + genotypes"
+                  y2 = intercept + x1 + x2 + ID + genotypes"
 model = build_model(model_equation,categorical_trait=["y1","y2"]);
 
 # Step 4: Set Factors or Covariates
