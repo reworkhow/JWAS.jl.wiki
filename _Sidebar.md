@@ -12,6 +12,8 @@
 
  [Censored Trait Analysis](Censored-Trait-Analysis)
 
+ [Joint Analysis of Continuous, Censored and Categorical Traits](https://github.com/reworkhow/JWAS.jl/wiki/Joint-Analysis-of-Continuous,-Categorical,-and-Censored-Traits)
+
  [Neural Networks (NN-LMM)](https://github.com/reworkhow/JWAS.jl/wiki/Neural-Networks-(NN-LMM))
 
  [Multi-class Bayesian Analysis](Multiclass-Bayesian-analysis)
@@ -49,4 +51,4 @@
 
  [Julia pitfall](Julia-pitfall)
 
-[Multi-thread](Multi-threaded-JWAS)
+ [Multi-thread](Multi-threaded-JWAS)
