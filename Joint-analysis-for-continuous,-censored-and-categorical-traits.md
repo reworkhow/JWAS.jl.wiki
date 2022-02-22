@@ -6,6 +6,7 @@ For single/multiple censored trait analysis, please see our example ["Censored T
 
 For single/multiple categorical trait analysis, please see our example ["Categorical Trait Analysis"](https://github.com/reworkhow/JWAS.jl/wiki/Categorical-Trait-Analysis). 
 
+For joint analysis of continuous, censored and categorical traits, the categorical traits and censored traits should be identified in the argument `categorical_trait` and `censored_trait` in build_model().
 
 Below is an example for three-trait analysis, with
 * y1: censored trait
