@@ -52,3 +52,5 @@
  [Julia pitfall](Julia-pitfall)
 
  [Multi-thread](Multi-threaded-JWAS)
+ 
+ [Create binary code file](https://github.com/reworkhow/JWAS.jl/wiki/Create-binary-code-file)
