@@ -38,6 +38,8 @@ Assume JWAS is not installed in your julia. Firstly, download JWAS package from 
 ```
 > git clone https://github.com/reworkhow/JWAS.jl.git
 ```
+Add a main function, see: https://discourse.julialang.org/t/how-to-use-the-app-generated-by-packagecompiler-jl/76994
+
 
 ## create exe file
 ```
@@ -52,6 +54,5 @@ In the JWASCompied folder, there are three sub-folder named "lib", "bin", and "s
 
 ## use exe file
 > Julia is not required
-```
 
-```
+see: https://discourse.julialang.org/t/how-to-use-the-app-generated-by-packagecompiler-jl/76994
