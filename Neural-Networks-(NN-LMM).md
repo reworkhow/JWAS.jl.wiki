@@ -121,15 +121,18 @@ using JWAS,DataFrames,CSV,Statistics,JWAS.Datasets
 # Step 2: Read data
 phenofile  = dataset("phenotypes.csv")
 genofile   = dataset("genotypes.csv")
+pedfile    = dataset("pedigree.csv")
 phenotypes = CSV.read(phenofile,DataFrame,delim = ',',header=true,missingstrings=["NA"]) #should include omcis data!
 genotypes  = get_genotypes(genofile,separator=',',method="BayesC")
+pedigree   = get_pedigree(pedfile,separator=",",header=true);
 
 # Step 3: Build Model Equations
-model_equation  ="y1 = intercept + genotypes" #y1 is the observed phenotype
+model_equation  ="y1 = intercept + ID + genotypes" #y1 is the observed phenotype
 model = build_model(model_equation,
 		    num_hidden_nodes=2,
                     latent_traits=["y2","y3"],  #y2 and y3 are two omics features
 		    nonlinear_function="tanh")
+set_random(model,"ID",pedigree);
 
 # Step 4: Run Analysis
 out = runMCMC(model,phenotypes,chain_length=5000,printout_model_info=false)
