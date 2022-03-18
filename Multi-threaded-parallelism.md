@@ -10,4 +10,4 @@ You can check the number of julia threads by `Threads.nthreads()`
 
 The number of **BLAS threads** `LinearAlgebra.BLAS.get_num_threads()` will be equal to the number of julia threads. So users don't need to set BLAS threads once you start Julia with multiple Julia threads. 
 
-In [this post](https://discourse.julialang.org/t/regarding-the-multithreaded-performance-of-openblas/75450), setting BLAS threads as 1 may slightly improve the speed, and 1 BLAS thread is a little bit special. Users can set by `LinearAlgebra.BLAS.set_num_threads(1)`
+In [this post](https://discourse.julialang.org/t/regarding-the-multithreaded-performance-of-openblas/75450), setting BLAS threads as 1 may slightly improve the speed, and 1 BLAS thread is a little bit special. Users can set by `LinearAlgebra.BLAS.set_num_threads(1)` in your Julia code.
