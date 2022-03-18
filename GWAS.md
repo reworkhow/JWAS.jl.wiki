@@ -51,6 +51,6 @@ out=GWAS(model,map_file,marker_effects_file,header=true,window_size="1 Mb")
 map_file=dataset("map.csv")
 marker_effects_file1 ="results/MCMC_samples_marker_effects_genotypes_y1.txt"
 marker_effects_file2 ="results/MCMC_samples_marker_effects_genotypes_y2.txt"
-out=GWAS(model,map_file,marker_effects_file1,marker_effects_file2,header=true,window_size="1 Mb")
+out=GWAS(model,map_file,marker_effects_file1,marker_effects_file2,genetic_correlation=true,header=true,window_size="1 Mb")
 ```
 
