@@ -18,3 +18,13 @@ From Julia documentation on [Threads.@threads](https://docs.julialang.org/en/v1/
 
 > "A macro to parallelize a **for loop** to run with multiple threads. Splits the iteration space among multiple tasks and runs those tasks on threads according to a scheduling policy. **A barrier is placed at the end of the loop which waits for all tasks to finish execution.**"
 
+Below is a simple test on my laptop with 6 threads:
+```julia
+t=ones(1000)
+
+Threads.@threads for i in 1:1000
+    t[i]=9
+end
+
+sum(t.==9).==1000 #true
+```
