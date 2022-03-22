@@ -14,6 +14,12 @@ lower_bound, upper_bound
 -Inf,130
 ```
 
+> If you have observations without upper and lower bounds, you can have them in your phenotype file as
+```
+lower_bound, upper_bound
+-Inf,Inf
+```
+
 ## Single-trait Linear Mixed Model (Genomic data)
 <div id="singletrait" />
 
