@@ -18,6 +18,7 @@ In [this post](https://discourse.julialang.org/t/regarding-the-multithreaded-per
 From Julia documentation on [Threads.@threads](https://docs.julialang.org/en/v1/base/multi-threading/#lib-multithreading):
 
 > "A macro to parallelize a **for loop** to run with multiple threads. Splits the iteration space among multiple tasks and runs those tasks on threads according to a scheduling policy. **A barrier is placed at the end of the loop which waits for all tasks to finish execution.**"
+
 Since a barrier is placed at the end of the loop, our implementation for megaBayesABC!() should be correct. And below is a simple test on my laptop with 6 threads:
 ```julia
 t=ones(1000)
