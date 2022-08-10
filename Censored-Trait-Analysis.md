@@ -19,6 +19,11 @@ lower_bound, upper_bound
 lower_bound, upper_bound
 -Inf,Inf
 ```
+or
+```
+lower_bound, upper_bound
+missing,missing
+```
 
 ## Single-trait Linear Mixed Model (Genomic data)
 <div id="singletrait" />
