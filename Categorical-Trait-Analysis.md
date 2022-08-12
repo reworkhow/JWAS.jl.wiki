@@ -7,6 +7,9 @@
 
 > Categorical phenotypes should be coded as 1,2,3...
 
+> It is assumed that the ordered categories are determined by the unobserved continuous liability with thresholds. The MCMC samples of thresholds and liability are in the output folder.
+
+
 ## Single-trait Linear Mixed Model (Genomic data)
 <div id="singletrait" />
 
