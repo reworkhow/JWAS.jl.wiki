@@ -25,6 +25,9 @@ lower_bound, upper_bound
 missing,missing
 ```
 
+> The MCMC samples of unobserved continuous liability are in the output folder.
+
+
 ## Single-trait Linear Mixed Model (Genomic data)
 <div id="singletrait" />
 
