@@ -9,3 +9,12 @@ Modify source code and use the changes without restarting Julia
 
 The notebook for reproducible research
 * https://nextjournal.com
+
+Upgrade packages
+```julia
+using Pkg
+Pkg.develop("JWAS")
+
+;cd /Users/username/.julia/dev/JWAS"
+;git pull
+```
