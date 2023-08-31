@@ -1,4 +1,4 @@
-# Sinlge-trait analysis
+# Single-trait analysis
   * [Univariate Linear Mixed Model (Genomic data)](#st_g)
   * [Univariate Linear Additive Genetic Model](#st)
 
@@ -13,13 +13,12 @@ using JWAS,DataFrames,CSV,Statistics,JWAS.Datasets
 phenofile  = dataset("phenotypes.csv")
 pedfile    = dataset("pedigree.csv")
 genofile   = dataset("genotypes.csv")
-phenotypes = CSV.read(phenofile,DataFrame,delim = ',',header=true,missingstrings=["NA"])
+phenotypes = CSV.read(phenofile,DataFrame,delim = ',',header=true,missingstring=["NA"])
 pedigree   = get_pedigree(pedfile,separator=",",header=true);
 genotypes  = get_genotypes(genofile,separator=',',method="BayesC");
 first(phenotypes,5)
 
 # Step 3: Build Model Equations
-
 model_equation  ="y1 = intercept + x1 + x2 + x2*x3 + ID + dam + genotypes"
 model = build_model(model_equation);
 
@@ -33,9 +32,9 @@ set_random(model,"ID dam",pedigree);
 # Step 6: Run Analysis
 out=runMCMC(model,phenotypes);
 
-# Step 7: Check Accuruacy
+# Step 7: Check Accuracy
 results    = innerjoin(out["EBV_y1"], phenotypes, on = :ID) 
-accuruacy  = cor(results[!,:EBV],results[!,:bv1])
+accuracy  = cor(results[!,:EBV],results[!,:bv1])
 ```
 
 ## Univariate Linear Additive Genetic Model
