@@ -63,11 +63,3 @@ Double-check by
 ```
 
 Then run unitest code.
-
-
-
-## Others
-Hao's old notes:
-```julia
-
-```
