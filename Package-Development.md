@@ -30,6 +30,12 @@ using `dev/JWAS`
 ]dev JWAS
 ```
 
+or
+```
+using Pkg
+Pkg.develop("JWAS")
+```
+
 check whether you're using `dev/JWAS`
 ```
 ]status
@@ -63,9 +69,5 @@ Then run unitest code.
 ## Others
 Hao's old notes:
 ```julia
-using Pkg
-Pkg.develop("JWAS")
 
-;cd /Users/username/.julia/dev/JWAS"
-;git pull
 ```
