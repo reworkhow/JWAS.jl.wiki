@@ -3,7 +3,8 @@ In multi-trait analysis, the constraint can be applied to variance components to
 
 ## Constraint on residual variance
 
-Add argument `constraint=true` in `build_model()` function. By default, `constraint=false`.
+Add argument `constraint=true` in `build_model()` function. By default, `constraint=false`. 
+
 
 Example:
 
@@ -11,6 +12,7 @@ Example:
 model = build_model(model_equation,constraint=true)
 ```
 
+Please also find this printed information in JWAS: `Constraint on residual variance matrix (i.e., zero covariance)`.
 
 
 ## Constraint on marker effect/genetic variance:
@@ -22,3 +24,4 @@ Example:
 genotypes  = get_genotypes(genofile,separator=',',method="BayesC",constraint=true)
 ```
 
+Please also find this printed information in JWAS: `Constraint on marker effect variance matrix (i.e., zero covariance) for genotypes`.
