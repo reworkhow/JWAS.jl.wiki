@@ -1,4 +1,5 @@
 In multi-trait analysis, the constraint can be applied to variance components to make the covariance zero. In this situation, the variance will be sampled as if from a single trait for each trait separately.
+An error message will appear if any constraint is used in the single-trait analysis.
 
 
 ## Constraint on residual variance
