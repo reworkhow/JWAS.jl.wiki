@@ -12,7 +12,7 @@ Example:
 model = build_model(model_equation,constraint=true)
 ```
 
-Please also find this printed information in JWAS: `Constraint on residual variance matrix (i.e., zero covariance)`.
+Please also find this printed information in JWAS: `Constraint on residual variance-covariance matrix (i.e., zero covariance)`.
 
 
 ## Constraint on marker effect/genetic variance:
@@ -24,4 +24,4 @@ Example:
 genotypes  = get_genotypes(genofile,separator=',',method="BayesC",constraint=true)
 ```
 
-Please also find this printed information in JWAS: `Constraint on marker effect variance matrix (i.e., zero covariance) for genotypes`.
+Please also find this printed information in JWAS: `Constraint on marker effect variance-covariance matrix (i.e., zero covariance) for genotypes`.
