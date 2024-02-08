@@ -12,9 +12,9 @@
 
  [Censored Trait Analysis](Censored-Trait-Analysis)
 
- [Joint Analysis of Continuous, Censored and Categorical Traits](https://github.com/reworkhow/JWAS.jl/wiki/Joint-Analysis-of-Continuous,-Categorical,-and-Censored-Traits)
+ [Joint Analysis of Continuous, Censored and Categorical Traits](Joint-Analysis-of-Continuous,-Categorical,-and-Censored-Traits)
 
- [Neural Networks (NNMM)](https://github.com/reworkhow/JWAS.jl/wiki/Neural-Networks-(NNMM))
+ [Neural Networks (NNMM)](Neural-Networks-(NNMM))
 
  [Multi-class Bayesian Analysis](Multiclass-Bayesian-analysis)
 
@@ -54,4 +54,4 @@
 
  [Multi-thread](Multi-threaded-JWAS)
  
- [Create binary code file](https://github.com/reworkhow/JWAS.jl/wiki/Create-binary-code-file)
+ [Create binary code file](Create-binary-code-file)
