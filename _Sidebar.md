@@ -14,7 +14,7 @@
 
  [Joint Analysis of Continuous, Censored and Categorical Traits](Joint-Analysis-of-Continuous,-Categorical,-and-Censored-Traits)
 
- [Neural Networks (NN-MM)](Neural-Networks-(NN-MM))
+ [Neural Networks (NN-MM)](Neural-Networks-(NNMM))
 
  [Multi-class Bayesian Analysis](Multiclass-Bayesian-analysis)
 
