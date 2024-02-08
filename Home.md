@@ -34,6 +34,7 @@
 
  [Multi-threaded Parallelism](Multi-threaded-parallelism)
 
+ [Constraint on variance components](Constraint-on-variance-components)
 
 # FAQ	
 
