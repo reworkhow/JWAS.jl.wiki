@@ -14,7 +14,7 @@
 
  [Joint Analysis of Continuous, Censored and Categorical Traits](https://github.com/reworkhow/JWAS.jl/wiki/Joint-Analysis-of-Continuous,-Categorical,-and-Censored-Traits)
 
- [Neural Networks (NN-LMM)](https://github.com/reworkhow/JWAS.jl/wiki/Neural-Networks-(NN-MM))
+ [Neural Networks (NN-MM)](https://github.com/reworkhow/JWAS.jl/wiki/Neural-Networks-(NN-MM))
 
  [Multi-class Bayesian Analysis](Multiclass-Bayesian-analysis)
 
