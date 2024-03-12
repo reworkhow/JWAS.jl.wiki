@@ -4,7 +4,7 @@
 The fast blocked Gibbs sampling for Bayesian linear mixed model is proposed in below paper: 
 > Breen, E.J., MacLeod, I.M., Ho, P.N. et al. Bayes> blocked Gibbs samplingR3 enables fast MCMC blocked processing for largescale multi-trait genomic prediction and QTN mapping analysis. Commun Biol 5, 661 (2022). https://doi.org/10.1038/s42003-022-03624-1
 
-> We introduce a form of blocked Gibbs sampling for estimating SNP effects from Markov chains that greatly reduces computational time by sampling each SNP effect iteratively _n_-times from conditional block posteriors. Subsequent iteration over all blocks _m_-times produces chains of length _m_ × _n_.
+> "We introduce a form of blocked Gibbs sampling for estimating SNP effects from Markov chains that greatly reduces computational time by sampling each SNP effect iteratively _n_-times from conditional block posteriors. Subsequent iteration over all blocks _m_-times produces chains of length _m_ × _n_."
 
 # JWAS
 The fast block mode can be activated via the `fast_block` argument in the `runMCMC()` function. The `fast_block` argument can be assigned the number of SNPs in each block (i.e., block size). For example, for 50k SNP, when `chain_length=1000` and `fast_block=100`, there will be 500 blocks, each containing 100 SNPs (i.e., block size=100 SNPs). If `fast_block=true`, then block size is the square root of the number of individuals. Note that when the fast_block mode is enabled, the number of SNPs in each block will be displayed in JWAS printouts, e.g., "BLOCK SIZE: 100".
@@ -17,7 +17,7 @@ elseif typeof(fast_blocks) <: Number
     block_size = Int(floor(fast_blocks))
 end
 ```
-**JWAS structure for outer and inner iterations**
+**JWAS structure for outer and inner iterations**:
 
 #total iterations = #outer iterations $*$ #inner iterations
 
