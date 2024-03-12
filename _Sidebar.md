@@ -35,6 +35,8 @@
  [Multi-threaded Parallelism](Multi-threaded-parallelism)
 
  [Constraint on variance components](Constraint-on-variance-components)
+ 
+ [Fast blocked Gibbs sampling](Fast-blocked-Gibbs-sampling)
 
 # FAQ	
 
