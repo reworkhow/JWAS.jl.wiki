@@ -43,6 +43,7 @@ end
 
 
 # JWAS examples
+Note that `fast_block` now only works for one genotype.
 
 ## Univariate Linear Mixed Model (`fast_block`)
 ```{julia}
