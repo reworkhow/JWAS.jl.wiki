@@ -43,7 +43,7 @@ end
 
 
 # JWAS examples
-Note that `fast_block` now only works for one genotype.
+Note that `fast_block` now only works for one class of genotype, so `fast_block` cannot be used for [Multi-class Bayesian Analysis](https://github.com/reworkhow/JWAS.jl/wiki/Multiclass-Bayesian-analysis).
 
 ## Univariate Linear Mixed Model (`fast_block`)
 ```{julia}
