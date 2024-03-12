@@ -2,7 +2,7 @@
 
 #  Fast blocked Gibbs sampling
 The fast blocked Gibbs sampling for Bayesian linear mixed model is proposed in below paper: 
-> Breen, E.J., MacLeod, I.M., Ho, P.N. et al. Bayes> blocked Gibbs samplingR3 enables fast MCMC blocked processing for largescale multi-trait genomic prediction and QTN mapping analysis. Commun Biol 5, 661 (2022). https://doi.org/10.1038/s42003-022-03624-1
+> Breen, E.J., MacLeod, I.M., Ho, P.N. et al. BayesR3 enables fast MCMC blocked processing for largescale multi-trait genomic prediction and QTN mapping analysis. Commun Biol 5, 661 (2022). https://doi.org/10.1038/s42003-022-03624-1
 
 > "We introduce a form of blocked Gibbs sampling for estimating SNP effects from Markov chains that greatly reduces computational time by sampling each SNP effect iteratively _n_-times from conditional block posteriors. Subsequent iteration over all blocks _m_-times produces chains of length _m_ × _n_."
 
