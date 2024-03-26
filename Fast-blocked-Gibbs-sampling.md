@@ -9,7 +9,7 @@ The fast blocked Gibbs sampling for Bayesian linear mixed model is proposed in b
 
 
 # JWAS
-The fast block mode can be activated via the `fast_block` argument in the `runMCMC()` function. The `fast_block` argument can be assigned the number of SNPs in each block (i.e., block size). For example, for 50k SNP, when `chain_length=1000` and `fast_block=100`, there will be 500 blocks, each containing 100 SNPs (i.e., block size=100 SNPs). If `fast_block=true`, then block size is the square root of the number of individuals. Note that when the fast_block mode is enabled, the number of SNPs in each block will be displayed in JWAS printouts, e.g., "BLOCK SIZE: 100".
+The fast block mode can be activated via the `fast_blocks` argument in the `runMCMC()` function. The `fast_blocks` argument can be assigned the number of SNPs in each block (i.e., block size). For example, for 50k SNP, when `chain_length=1000` and `fast_blocks=100`, there will be 500 blocks, each containing 100 SNPs (i.e., block size=100 SNPs). If `fast_blocks=true`, then block size is the square root of the number of individuals. Note that when the fast_blocks mode is enabled, the number of SNPs in each block will be displayed in JWAS printouts, e.g., "BLOCK SIZE: 100".
 
 **JWAS code to determine block size**:
 ```{julia}
@@ -45,9 +45,9 @@ end
 
 
 # JWAS examples
-Note that `fast_block` now only works for one class of genotype, so `fast_block` cannot be used for [Multi-class Bayesian Analysis](https://github.com/reworkhow/JWAS.jl/wiki/Multiclass-Bayesian-analysis).
+Note that `fast_blocks` now only works for one class of genotype, so `fast_blocks` cannot be used for [Multi-class Bayesian Analysis](https://github.com/reworkhow/JWAS.jl/wiki/Multiclass-Bayesian-analysis).
 
-## Univariate Linear Mixed Model (`fast_block`)
+## Univariate Linear Mixed Model (`fast_blocks`)
 ```{julia}
 # Step 1: Load packages
 using JWAS,DataFrames,CSV,Statistics,JWAS.Datasets, Random
@@ -81,7 +81,7 @@ results    = innerjoin(out["EBV_y1"], phenotypes, on = :ID)
 accuracy  = cor(results[!,:EBV],results[!,:bv1])
 ```
 
-## Single-trait Single-step Analysis (`fast_block`)
+## Single-trait Single-step Analysis (`fast_blocks`)
 ```{julia}
 # Step 1: Load packages
 using JWAS,DataFrames,CSV,Statistics,JWAS.Datasets, Random
@@ -115,7 +115,7 @@ results    = innerjoin(out["EBV_y1"], phenotypes, on = :ID)
 accuracy  = cor(results[!,:EBV],results[!,:bv1])
 ```
 
-## Multivariate Linear Mixed Model (`fast_block`)
+## Multivariate Linear Mixed Model (`fast_blocks`)
 ```{julia}
 # Step 1: Load packages
 using JWAS,DataFrames,CSV,Statistics,JWAS.Datasets, Random
