@@ -61,3 +61,12 @@ trainingInd = filter!(x -> x ∉ testingInd, IDs);
 pheno_training = filter(row -> row.ID in trainingInd, copy(phenotypes))
 pheno_testing = filter(row -> row.ID in testingInd, copy(phenotypes));
 ```
+```
+# Add corresponding Phi1 and Phi2 columns to pheno_training
+wholePhi = myPhi[pheno_training[!, :time], :]
+
+for i in 1:ncoef
+    pheno_training[!, Symbol("Phi$i")] = wholePhi[:, i]
+end
+
+```
