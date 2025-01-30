@@ -9,7 +9,7 @@ using JWAS, DataFrames, CSV, DelimitedFiles, LinearAlgebra, Statistics, Random;
 using GSL,Kronecker;
 using Plots;
 
-# read data 
+# read data from github
 function dataset_big(file_name::AbstractString; dataset_url::AbstractString="https://raw.githubusercontent.com/zhaotianjing/bio_protocol/refs/heads/main/data/")
 
     rdaname = joinpath(dataset_url, string(file_name))
@@ -25,5 +25,28 @@ genotypes = dataset_big("Genotype2_first5k.csv")
 trueQTLs = dataset_big("QTLpos_rep1.csv")
 ```
 
-
+In this code, we assume that **Legendre polynomials** are used to model the standardized time points. The **order of the polynomials** is determined by the parameter `ncoef`, which specifies the number of polynomial coefficients to be estimated. The function `generatefullPhi(timevec, ncoeff)` constructs the **Legendre polynomial matrix (Φ)** for a given set of time points. Each row of the matrix represents a time point, while each column corresponds to a Legendre polynomial of increasing order.
+ 
+```julia
+ncoef = 2
+### Generate Lengendre Polynomial Covariates
+function generatefullPhi(timevec, ncoeff=3)
+    # timevec: a vector of time points for all observations
+    # ncoeff : the number of polynomial coefficients to be estimated
+    times = sort(unique(timevec)) # vector of whole timepoints sorted
+    tmin = minimum(times)
+    tmax = maximum(times)
+    # standardized time points
+    qi = 2 * (times .- tmin) ./ (tmax .- tmin) .- 1
+    Φ = Matrix{Float64}(undef, length(times), ncoeff) # Phi of size ntimes x ncoeff
+    for i = 1:ncoeff
+        n = i - 1
+        ## Given the normalized function from L. R. Schaeffer
+        Φ[:, i] = sqrt((2 * n + 1) / 2) * sf_legendre_Pl.(n, qi) # construct the matrix
+    end
+    return Φ
+end
+# the Ledengre polynomial matrix 
+myPhi = generatefullPhi(pheno[!, :time], ncoef)
+```
 
