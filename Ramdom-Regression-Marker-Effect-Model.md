@@ -49,4 +49,15 @@ end
 # the Ledengre polynomial matrix 
 myPhi = generatefullPhi(pheno[!, :time], ncoef)
 ```
+This part of the code splits the dataset into training and testing subsets for genomic prediction.
 
+```julia
+# number of testing individual = 119 (1/3)
+IDs = unique(phenotypes[!, :ID])
+nind = size(IDs, 1)
+nt = 119
+testingInd = shuffle(IDs)[1:nt]
+trainingInd = filter!(x -> x ∉ testingInd, IDs);
+pheno_training = filter(row -> row.ID in trainingInd, copy(phenotypes))
+pheno_testing = filter(row -> row.ID in testingInd, copy(phenotypes));
+```
