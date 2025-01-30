@@ -60,13 +60,25 @@ testingInd = shuffle(IDs)[1:nt]
 trainingInd = filter!(x -> x ∉ testingInd, IDs);
 pheno_training = filter(row -> row.ID in trainingInd, copy(phenotypes))
 pheno_testing = filter(row -> row.ID in testingInd, copy(phenotypes));
-```
-```julia
+
 # Add corresponding Phi1 and Phi2 columns to pheno_training
 wholePhi = myPhi[pheno_training[!, :time], :]
 
 for i in 1:ncoef
     pheno_training[!, Symbol("Phi$i")] = wholePhi[:, i]
 end
-
 ```
+###Fit the RR-BayesC model
+
+
+```julia
+# get_genotypes
+geno = get_genotypes(geno_file, header=true, separator=',',method="BayesC")
+
+#model equation 
+fixed_effect = join(" + Phi" .* string.(collect(2:ncoef)))
+model_equation = "PSA = Phi1" * fixed_effect * "+ geno"
+
+model = build_model(model_equation);
+```
+
