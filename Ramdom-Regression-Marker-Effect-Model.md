@@ -68,7 +68,7 @@ for i in 1:ncoef
     pheno_training[!, Symbol("Phi$i")] = wholePhi[:, i]
 end
 ```
-###Fit the RR-BayesC model
+## Fit the RR-BayesC model
 
 
 ```julia
