@@ -1,0 +1,1 @@
+# Example of Random regression model with BayesC prior
