@@ -67,9 +67,20 @@ wholePhi = myPhi[pheno_training[!, :time], :]
 for i in 1:ncoef
     pheno_training[!, Symbol("Phi$i")] = wholePhi[:, i]
 end
-```
-## Fit the RR-BayesC model
 
+# Add Day$i columns to pheno_training to account for heterogeneous residual variance
+tp = length(unique(pheno_training[!, :time]))
+
+for i in 1:tp
+    colname = Symbol("Day$i")
+    colvalue = Vector{Union{Missing,Int}}(missing, size(pheno_training, 1))  # Allows missing + int
+    index = findall(pheno_training[!, :time] .== i)
+    colvalue[index] .= 1:length(index)  # Assign sequential values
+    pheno_training[!, colname] = colvalue
+end
+```
+
+## Fit the RR-BayesC model
 
 ```julia
 # get_genotypes
