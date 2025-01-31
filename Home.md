@@ -38,6 +38,8 @@
  
  [Fast blocked Gibbs sampling](Fast-blocked-Gibbs-sampling)
 
+ [Random regression marker effect model]()
+
 # FAQ	
 
  [Frequently Asked Questions](Frequently-Asked-Questions)	
