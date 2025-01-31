@@ -38,7 +38,7 @@
  
  [Fast blocked Gibbs sampling](Fast-blocked-Gibbs-sampling)
 
- [Random regression marker effect model]()
+ [Ramdom Regression Marker Effect Model](Ramdom-Regression-Marker-Effect-Model)
 
 # FAQ	
 
