@@ -101,5 +101,76 @@ hetero_residual = join(" + Day" .* string.(collect(1:tp)))
 model_equation = "PSA = Phi1" * fixed_effect * pe * hetero_residual * "+ geno"
 
 model = build_model(model_equation);
+
+#Set Model Parameters
+# set covariates
+set_covariate(model, "Phi1")
+set_covariate(model, "Phi2");
+
+# set random effects for pe
+set_random(model, "Phi1*pe")
+set_random(model, "Phi2*pe")
+
+# set random effects for heterogeneous residual variance
+for d in 1:tp
+    set_random(model, "Day$d")
+end
+
+# run MCMC sampling 
+@time output = runMCMC(model, pheno_training, burnin=10,chain_length=100, RRM=myPhi, seed=123);
+```
+
+```julia
+#### Validation (sample codes)
+# estimated EBVs (coefficients) for individuals
+u1 = CSV.read("results/EBV_1.txt", DataFrame)
+u2 = CSV.read("results/EBV_2.txt", DataFrame)
+EBVs = DataFrame(ID=u1[!, :ID],u1=u1[!, :EBV],u2=u2[!, :EBV])
+
+# Compute gBLUP for Each Time Point
+# Calculate the BV for individuals by time 
+n = size(EBVs, 1)
+Idt = Matrix{Float64}(I, n, n)
+Phi = generatefullPhi(collect(1:tp), ncoef)
+Z = Idt ⊗ Phi
+us = [[] for i = 1:n]
+for i = 1:n
+    us[i] = Matrix(EBVs)[i, 2:end]
+end
+uhat = vcat(us...)
+gBLUP = Z * uhat
+gBLUP = convert(Array{Float64,1}, gBLUP)
+correctEBVs = DataFrame(
+    ID=repeat(EBVs[!, :ID], inner=tp),
+    time=repeat(collect(1:tp), outer=n),
+    EBV=gBLUP)
+
+# choose EBV for testing Individuals
+testingEBVs = filter(row -> row.ID in testingInd, correctEBVs)
+
+# calculate prediction accuracy across time for testing individuals
+accuracy = []
+for timei = 1:tp
+    println("Day$timei.")
+    pheno_testingi = filter(row -> row.time in [timei], pheno_testing)
+    select!(pheno_testingi, Not(:time))
+    EBV_testingi = filter(row -> row.time in [timei], testingEBVs)
+    select!(EBV_testingi, Not(:time))
+    final_dfi = innerjoin(pheno_testingi, EBV_testingi, on=:ID)
+    res = cor(final_dfi[!, :EBV], final_dfi[!, :PSA])
+    push!(accuracy, res)
+end
+```
+
+```julia
+# calculate the model frequency for coef i (1: intercept, 2: slope)
+coef = 2
+println("Coef $coef")
+mrk_eff_sample_c = "results/MCMC_samples_marker_effects_geno_$coef.txt"
+mrk_samples, markerID = readdlm(mrk_eff_sample_c, header=true, ',')
+markerID = vec(strip.(markerID, ['\"']))
+model_freq = vec(mean(mrk_samples .!= 0, dims=1))
+# markerOrder is used to order SNPs in the plots
+RR_MFc = DataFrame(markerID=markerID, modelfrequency=model_freq)
 ```
 
