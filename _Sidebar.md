@@ -47,8 +47,7 @@
  [Benchmarks](Benchmarks)	
 
  [misc](misc)	
-  
- [Ramdom Regression Marker Effect Model](Ramdom-Regression-Marker-Effect-Model)
+
 
 # Developer	
 
