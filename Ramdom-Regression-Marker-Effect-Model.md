@@ -78,6 +78,9 @@ for i in 1:tp
     colvalue[index] .= 1:length(index)  # Assign sequential values
     pheno_training[!, colname] = colvalue
 end
+
+# Add a column to pheno_training to represent permanent environmental effects
+pheno_training[!, :pe] = pheno_training[!, :ID]
 ```
 
 ## Fit the RR-BayesC model
@@ -88,7 +91,14 @@ geno = get_genotypes(geno_file, header=true, separator=',',method="BayesC")
 
 #model equation 
 fixed_effect = join(" + Phi" .* string.(collect(2:ncoef)))
-model_equation = "PSA = Phi1" * fixed_effect * "+ geno"
+
+# add permanent environmental effects 
+pe = join(" + Phi" .* string.(collect(1:(2))) .* "*pe")
+
+#add heterogeneous variance 
+hetero_residual = join(" + Day" .* string.(collect(1:tp)))
+
+model_equation = "PSA = Phi1" * fixed_effect * pe * hetero_residual * "+ geno"
 
 model = build_model(model_equation);
 ```
