@@ -61,7 +61,7 @@ trainingInd = filter!(x -> x ∉ testingInd, IDs);
 pheno_training = filter(row -> row.ID in trainingInd, copy(phenotypes))
 pheno_testing = filter(row -> row.ID in testingInd, copy(phenotypes));
 
-# Add corresponding Phi1 and Phi2 columns to pheno_training
+# Add Legendre Polynomial Covariates to Training Data
 wholePhi = myPhi[pheno_training[!, :time], :]
 
 for i in 1:ncoef
@@ -103,6 +103,7 @@ model_equation = "PSA = Phi1" * fixed_effect * pe * hetero_residual * "+ geno"
 model = build_model(model_equation);
 
 #Set Model Parameters
+
 # set covariates
 set_covariate(model, "Phi1")
 set_covariate(model, "Phi2");
@@ -119,9 +120,9 @@ end
 # run MCMC sampling 
 @time output = runMCMC(model, pheno_training, burnin=10,chain_length=100, RRM=myPhi, seed=123);
 ```
-
+This section of the code estimates time-specific breeding values (BVs) for individuals by using estimated breeding values (EBVs) of random regression coefficients. It also evaluates prediction accuracy for testing individuals across different time points.
 ```julia
-#### Validation (sample codes)
+#### Validation 
 # estimated EBVs (coefficients) for individuals
 u1 = CSV.read("results/EBV_1.txt", DataFrame)
 u2 = CSV.read("results/EBV_2.txt", DataFrame)
@@ -140,6 +141,8 @@ end
 uhat = vcat(us...)
 gBLUP = Z * uhat
 gBLUP = convert(Array{Float64,1}, gBLUP)
+
+#Organize time-specific EBVs by time
 correctEBVs = DataFrame(
     ID=repeat(EBVs[!, :ID], inner=tp),
     time=repeat(collect(1:tp), outer=n),
@@ -161,6 +164,8 @@ for timei = 1:tp
     push!(accuracy, res)
 end
 ```
+
+This section of the code estimates the posterior inclusion probability (PIP) for single nucleotide polymorphisms (SNPs) that influence a specific random regression coefficient in a Bayesian regression model.
 
 ```julia
 # calculate the model frequency for coef i (1: intercept, 2: slope)
