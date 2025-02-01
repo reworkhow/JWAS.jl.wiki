@@ -8,6 +8,7 @@ paper:
 using JWAS, DataFrames, CSV, DelimitedFiles, LinearAlgebra, Statistics, Random;
 using GSL,Kronecker;
 using Plots;
+using HTTP;
 
 # read data from github
 function dataset_big(file_name::AbstractString; dataset_url::AbstractString="https://raw.githubusercontent.com/zhaotianjing/bio_protocol/refs/heads/main/data/")
@@ -47,7 +48,7 @@ function generatefullPhi(timevec, ncoeff=3)
     return Φ
 end
 # the Ledengre polynomial matrix 
-myPhi = generatefullPhi(pheno[!, :time], ncoef)
+myPhi = generatefullPhi(phenotypes[!, :time], ncoef)
 ```
 This part of the code splits the dataset into training and testing subsets for genomic prediction.
 
@@ -87,13 +88,13 @@ pheno_training[!, :pe] = pheno_training[!, :ID]
 
 ```julia
 # get_genotypes
-geno = get_genotypes(geno_file, header=true, separator=',',method="BayesC")
+geno = get_genotypes(genotypes, header=true, separator=',',method="BayesC")
 
 #model equation 
 fixed_effect = join(" + Phi" .* string.(collect(2:ncoef)))
 
 # add permanent environmental effects 
-pe = join(" + Phi" .* string.(collect(1:(2))) .* "*pe")
+pe = join(" + Phi" .* string.(collect(1:ncoef)) .* "*pe")
 
 #add heterogeneous variance 
 hetero_residual = join(" + Day" .* string.(collect(1:tp)))
