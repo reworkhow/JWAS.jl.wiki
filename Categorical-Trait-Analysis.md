@@ -20,8 +20,8 @@ Below we will convert a continuous trait "y1" to a categorical trait by setting 
 using JWAS,DataFrames,CSV,Statistics,JWAS.Datasets,Random
 Random.seed!(1)
 
-phenofile  = dataset("phenotypes.csv")
-phenotypes = CSV.read(phenofile,DataFrame,delim = ',',header=true,missingstrings=["NA"])
+phenofile  = dataset("phenotypes.txt", dataset_name="demo_7animals")
+phenotypes = CSV.read(phenofile,DataFrame,delim = ',',header=true,missingstring=["NA"])
 
 #y1 -  categorical trait
 category1_sel = phenotypes[!,:y1] .< -1.7
@@ -41,8 +41,8 @@ using JWAS,DataFrames,CSV,Statistics,JWAS.Datasets,Random
 Random.seed!(1)
 
 # Step 2: Read data 
-pedfile    = dataset("pedigree.csv")
-genofile   = dataset("genotypes.csv")
+pedfile    = dataset("pedigree.txt", dataset_name="demo_7animals")
+genofile   = dataset("genotypes.txt", dataset_name="demo_7animals")
 pedigree   = get_pedigree(pedfile,separator=",",header=true);
 genotypes  = get_genotypes(genofile,separator=',',method="BayesC");
 
@@ -60,9 +60,8 @@ set_random(model,"ID dam",pedigree);
 # Step 6: Run Analysis
 out=runMCMC(model,phenotypes,chain_length=5000);
 
-# Step 7: Check Accuruacy
-results    = innerjoin(out["EBV_y1"], phenotypes, on = :ID) 
-accuruacy  = cor(results[!,:EBV],results[!,:bv1])
+# Step 7: Check Results
+out["EBV_y1"]  # estimated breeding values
 ```
 
 ## Multiple categorical traits Linear Mixed Model (Genomic data)
@@ -73,8 +72,8 @@ accuruacy  = cor(results[!,:EBV],results[!,:bv1])
 using JWAS,DataFrames,CSV,Statistics,JWAS.Datasets,Random
 Random.seed!(1)
 
-phenofile  = dataset("phenotypes.csv")
-phenotypes = CSV.read(phenofile,DataFrame,delim = ',',header=true,missingstrings=["NA"])
+phenofile  = dataset("phenotypes.txt", dataset_name="demo_7animals")
+phenotypes = CSV.read(phenofile,DataFrame,delim = ',',header=true,missingstring=["NA"])
 
 #y1 -  categorical trait
 category1_sel = phenotypes[!,:y1] .< -1.7
@@ -100,8 +99,8 @@ using JWAS,DataFrames,CSV,Statistics,JWAS.Datasets,Random
 Random.seed!(1)
 
 #Step 2: Read data
-pedfile    = dataset("pedigree.csv")
-genofile   = dataset("genotypes.csv")
+pedfile    = dataset("pedigree.txt", dataset_name="demo_7animals")
+genofile   = dataset("genotypes.txt", dataset_name="demo_7animals")
 pedigree   = get_pedigree(pedfile,separator=",",header=true);
 genotypes  = get_genotypes(genofile,separator=',',method="BayesC");
 
@@ -120,12 +119,9 @@ set_random(model,"ID dam",pedigree);
 # Step 6: Run Analysis
 out=runMCMC(model,phenotypes, chain_length=5000);
 
-#Step 7: Check Accuruacy
-results    = innerjoin(out["EBV_y1"], phenotypes, on = :ID)
-accuruacy  = cor(results[!,:EBV],results[!,:bv1])  
-
-results    = innerjoin(out["EBV_y2"], phenotypes, on = :ID)
-accuruacy  = cor(results[!,:EBV],results[!,:bv2])  
+#Step 7: Check Results
+out["EBV_y1"]  # estimated breeding values for y1
+out["EBV_y2"]  # estimated breeding values for y2  
 ```
 
 ## Single-trait/Multi-trait Linear Additive Genetic Model

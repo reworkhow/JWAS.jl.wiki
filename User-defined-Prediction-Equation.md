@@ -17,10 +17,10 @@ MCMC samples from the posterior distribution of predicted values are saved in `M
 using JWAS,DataFrames,CSV,Statistics,JWAS.Datasets
 
 # Step 2: Read data 
-phenofile  = dataset("phenotypes.csv")
-pedfile    = dataset("pedigree.csv")
-genofile   = dataset("genotypes.csv")
-phenotypes = CSV.read(phenofile,DataFrame,delim = ',',header=true,missingstrings=["NA"])
+phenofile  = dataset("phenotypes.txt", dataset_name="demo_7animals")
+pedfile    = dataset("pedigree.txt", dataset_name="demo_7animals")
+genofile   = dataset("genotypes.txt", dataset_name="demo_7animals")
+phenotypes = CSV.read(phenofile,DataFrame,delim = ',',header=true,missingstring=["NA"])
 pedigree   = get_pedigree(pedfile,separator=",",header=true);
 genotypes  = get_genotypes(genofile,separator=',',method="BayesC");
 first(phenotypes,5)

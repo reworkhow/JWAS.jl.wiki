@@ -54,10 +54,10 @@ using JWAS,DataFrames,CSV,Statistics,JWAS.Datasets, Random
 Random.seed!(123)
 
 # Step 2: Read data
-phenofile = dataset("phenotypes.csv")
-pedfile = dataset("pedigree.csv")
-genofile = dataset("genotypes.csv")
-phenotypes = CSV.read(phenofile,DataFrame,delim = ',',header=true,missingstrings=["NA"])
+phenofile = dataset("phenotypes.txt", dataset_name="demo_7animals")
+pedfile = dataset("pedigree.txt", dataset_name="demo_7animals")
+genofile = dataset("genotypes.txt", dataset_name="demo_7animals")
+phenotypes = CSV.read(phenofile,DataFrame,delim = ',',header=true,missingstring=["NA"])
 pedigree = get_pedigree(pedfile,separator=",",header=true);
 genotypes = get_genotypes(genofile,separator=',',method="BayesC");
 first(phenotypes,5)
@@ -76,9 +76,8 @@ set_random(model,"ID dam",pedigree);
 # Step 6: Run Analysis
 out=runMCMC(model,phenotypes,chain_length = 1000, fast_blocks = 100);
 
-# Step 7: Check Accuracy
-results    = innerjoin(out["EBV_y1"], phenotypes, on = :ID) 
-accuracy  = cor(results[!,:EBV],results[!,:bv1])
+# Step 7: Check Results
+out["EBV_y1"]  # estimated breeding values
 ```
 
 ## Single-trait Single-step Analysis (`fast_blocks`)
@@ -88,10 +87,10 @@ using JWAS,DataFrames,CSV,Statistics,JWAS.Datasets, Random
 Random.seed!(123)
 
 # Step 2: Read data
-phenofile = dataset("phenotypes.csv")
-pedfile = dataset("pedigree.csv")
-genofile = dataset("genotypes.csv")
-phenotypes = CSV.read(phenofile,DataFrame,delim = ',',header=true,missingstrings=["NA"])
+phenofile = dataset("phenotypes.txt", dataset_name="demo_7animals")
+pedfile = dataset("pedigree.txt", dataset_name="demo_7animals")
+genofile = dataset("genotypes.txt", dataset_name="demo_7animals")
+phenotypes = CSV.read(phenofile,DataFrame,delim = ',',header=true,missingstring=["NA"])
 pedigree = get_pedigree(pedfile,separator=",",header=true);
 genotypes = get_genotypes(genofile,separator=',',method="BayesC");
 first(phenotypes,5)
@@ -110,9 +109,8 @@ set_random(model,"ID dam",pedigree);
 # Step 6: Run Analysis
 out=runMCMC(model,phenotypes,single_step_analysis=true,pedigree=pedigree,chain_length = 1000, fast_blocks = 100);
 
-# Step 7: Check Accuracy
-results    = innerjoin(out["EBV_y1"], phenotypes, on = :ID) 
-accuracy  = cor(results[!,:EBV],results[!,:bv1])
+# Step 7: Check Results
+out["EBV_y1"]  # estimated breeding values
 ```
 
 ## Multivariate Linear Mixed Model (`fast_blocks`)
@@ -122,10 +120,10 @@ using JWAS,DataFrames,CSV,Statistics,JWAS.Datasets, Random
 Random.seed!(123)
 
 # Step 2: Read data
-phenofile =  dataset("phenotypes.csv")
-pedfile =  dataset("pedigree.csv")
-genofile =  dataset("genotypes.csv")
-phenotypes = CSV.read(phenofile,DataFrame,delim =  ',',header=true,missingstrings=["NA"])
+phenofile =  dataset("phenotypes.txt", dataset_name="demo_7animals")
+pedfile =  dataset("pedigree.txt", dataset_name="demo_7animals")
+genofile =  dataset("genotypes.txt", dataset_name="demo_7animals")
+phenotypes = CSV.read(phenofile,DataFrame,delim =  ',',header=true,missingstring=["NA"])
 pedigree =  get_pedigree(pedfile,separator=",",header=true);
 genotypes =  get_genotypes(genofile,separator=',',method="BayesC");
 first(phenotypes,5)
@@ -146,7 +144,6 @@ set_random(model,"ID dam",pedigree);
 # Step 6: Run Analysis
 out=runMCMC(model,phenotypes,chain_length =  1000, fast_blocks =  100);
 
-# Step 7: Check Accuruacy
-results =  innerjoin(out["EBV_y3"], phenotypes, on = :ID)
-accuruacy =  cor(results[!,:EBV],results[!,:bv3])
+# Step 7: Check Results
+out["EBV_y3"]  # estimated breeding values
 ```

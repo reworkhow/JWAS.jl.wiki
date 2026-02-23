@@ -4,7 +4,7 @@ Simple quality control is available for genotypes. In `get_genotypes` function, 
 
 ```julia
 using JWAS,JWAS.Datasets
-genofile   = dataset("genotypes.csv")
+genofile   = dataset("genotypes.txt", dataset_name="demo_7animals")
 genotypes  = get_genotypes(genofile, separator=',', quality_control=true, MAF=0.05);
 ```
       

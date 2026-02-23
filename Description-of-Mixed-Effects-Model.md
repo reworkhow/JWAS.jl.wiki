@@ -10,8 +10,8 @@
 using JWAS,DataFrames,CSV,Statistics,JWAS.Datasets
 
 # Step 2: Read data 
-phenofile  = dataset("phenotypes.csv")
-phenotypes = CSV.read(phenofile,DataFrame,delim = ',',header=true,missingstrings=["NA"])
+phenofile  = dataset("phenotypes.txt", dataset_name="demo_7animals")
+phenotypes = CSV.read(phenofile,DataFrame,delim = ',',header=true,missingstring=["NA"])
 
 # Step 3: Build Model Equations
 
@@ -43,9 +43,9 @@ describe(model)
 using JWAS,DataFrames,CSV,Statistics,JWAS.Datasets
 
 # Step 2: Read data 
-phenofile  = dataset("phenotypes.csv")
-pedfile    = dataset("pedigree.csv")
-phenotypes = CSV.read(phenofile,DataFrame,delim = ',',header=true,missingstrings=["NA"])
+phenofile  = dataset("phenotypes.txt", dataset_name="demo_7animals")
+pedfile    = dataset("pedigree.txt", dataset_name="demo_7animals")
+phenotypes = CSV.read(phenofile,DataFrame,delim = ',',header=true,missingstring=["NA"])
 pedigree   = get_pedigree(pedfile,separator=",",header=true);
 
 # Step 3: Build Model Equations

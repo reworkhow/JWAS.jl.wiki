@@ -10,10 +10,10 @@
 using JWAS,DataFrames,CSV,Statistics,JWAS.Datasets
 
 # Step 2: Read data 
-phenofile  = dataset("phenotypes.csv")
-pedfile    = dataset("pedigree.csv")
-genofile   = dataset("genotypes.csv")
-phenotypes = CSV.read(phenofile,DataFrame,delim = ',',header=true,missingstrings=["NA"])
+phenofile  = dataset("phenotypes.txt", dataset_name="demo_7animals")
+pedfile    = dataset("pedigree.txt", dataset_name="demo_7animals")
+genofile   = dataset("genotypes.txt", dataset_name="demo_7animals")
+phenotypes = CSV.read(phenofile,DataFrame,delim = ',',header=true,missingstring=["NA"])
 pedigree   = get_pedigree(pedfile,separator=",",header=true);
 genotypes  = get_genotypes(genofile,separator=',',method="BayesC");
 first(phenotypes,5)
@@ -35,9 +35,8 @@ set_random(model,"ID dam",pedigree);
 # Step 6: Run Analysis
 out=runMCMC(model,phenotypes);
 
-# Step 7: Check Accuruacy
-results    = innerjoin(out["EBV_y3"], phenotypes, on = :ID) 
-accuruacy  = cor(results[!,:EBV],results[!,:bv3])
+# Step 7: Check Results
+out["EBV_y3"]  # estimated breeding values
 ```
 
 Note, user-defined inclusion probability can be set in the `Pi` argument in `get_genotypes()`. Below is an example for the restrictive model assuming any particular locus affects all three traits or none of them:

@@ -8,13 +8,14 @@
 
 ### Data Description
 
-I will simulate a dataset with repeated measures below in a naive way to demonstrate the use of JWAS for repeated measures. I simply duplicate the whole dataset at first and then duplicate a subset of 50 observations again. Now we have 2 observations on 50 individuals and 3 observations on the remaining 50 individuals. Then I add some noise to the phenotypes. Note that the simulation here is not realistic and I just use it to demonstrate the data format to fit repeatability models in JWAS. I make a column "pe", which is same as the "ID" column, for permanent environmental effects in our model.  
+Below we simulate a dataset with repeated measures to demonstrate the data format for repeatability models in JWAS. We duplicate the dataset and add noise to create multiple records per individual. A column "pe" (same as "ID") is added for permanent environmental effects.
 
 ```julia
 using JWAS,DataFrames,CSV,Statistics,JWAS.Datasets,StatsBase
-phenofile  = dataset("phenotypes.csv")
-phenotypes = CSV.read(phenofile,DataFrame,delim = ',',header=true,missingstrings=["NA"])
-phenotypes = sort([phenotypes; phenotypes; phenotypes[sample(1:size(phenotypes,1),50,replace=false),:]])
+phenofile  = dataset("phenotypes.txt", dataset_name="demo_7animals")
+phenotypes = CSV.read(phenofile,DataFrame,delim = ',',header=true,missingstring=["NA"])
+nobs = size(phenotypes,1)
+phenotypes = sort([phenotypes; phenotypes; phenotypes[sample(1:nobs, min(nobs,3), replace=false),:]])
 phenotypes[!,:y1]=phenotypes[!,:y1]+randn(size(phenotypes,1))
 phenotypes[!,:y2]=phenotypes[!,:y2]+randn(size(phenotypes,1))
 phenotypes[!,:y3]=phenotypes[!,:y3]+randn(size(phenotypes,1))
@@ -29,8 +30,8 @@ show(phenotypes, allcols=true)
 using JWAS,DataFrames,CSV,Statistics,JWAS.Datasets,StatsBase
 
 # Step 2: Read data 
-pedfile    = dataset("pedigree.csv")
-genofile   = dataset("genotypes.csv")
+pedfile    = dataset("pedigree.txt", dataset_name="demo_7animals")
+genofile   = dataset("genotypes.txt", dataset_name="demo_7animals")
 pedigree   = get_pedigree(pedfile,separator=",",header=true);
 genotypes  = get_genotypes(genofile,separator=',',method="BayesC");
 first(phenotypes,5)
@@ -51,9 +52,8 @@ set_random(model,"pe"); #i.i.d. permanent environmental effects to account for t
 # Step 6: Run Analysis
 out=runMCMC(model,phenotypes);
 
-# Step 7: Check Accuruacy
-results    = innerjoin(out["EBV_y1"], phenotypes, on = :ID) 
-accuruacy  = cor(results[!,:EBV],results[!,:bv1])
+# Step 7: Check Results
+out["EBV_y1"]  # estimated breeding values
 ```
 
 ## Repeated Measures

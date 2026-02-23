@@ -13,14 +13,14 @@ using JWAS,DataFrames,CSV,Statistics,JWAS.Datasets
 
 
 # Step 2: Read data 
-phenofile   = dataset("phenotypes.csv")
-pedfile     = dataset("pedigree.csv")
-genofile1   = dataset("genotypes_group1.csv")
-genofile2   = dataset("genotypes_group2.csv")
-genofile3   = dataset("genotypes_group3.csv")
+phenofile   = dataset("phenotypes.txt", dataset_name="demo_7animals")
+pedfile     = dataset("pedigree.txt", dataset_name="demo_7animals")
+genofile1   = "genotypes_group1.csv"  # provide your own genotype files split by group
+genofile2   = "genotypes_group2.csv"
+genofile3   = "genotypes_group3.csv"
 
 
-phenotypes = CSV.read(phenofile,DataFrame,delim = ',',header=true,missingstrings=["NA"])
+phenotypes = CSV.read(phenofile,DataFrame,delim = ',',header=true,missingstring=["NA"])
 pedigree   = get_pedigree(pedfile,separator=",",header=true);
 
 #3 groups
@@ -46,7 +46,6 @@ set_random(model,"ID dam",pedigree);
 # Step 6: Run Analysis
 out=runMCMC(model,phenotypes);
 
-# Step 7: Check Accuruacy
-results    = innerjoin(out["EBV_y3"], phenotypes, on = :ID) 
-accuruacy  = cor(results[!,:EBV],results[!,:bv3])
+# Step 7: Check Results
+out["EBV_y3"]  # estimated breeding values
 ```

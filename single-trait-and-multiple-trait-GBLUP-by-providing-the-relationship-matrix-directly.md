@@ -23,10 +23,10 @@ This is a genomic relationship matrix for 3 individuals including a1, a2, and a3
 using JWAS,DataFrames,CSV,Statistics,JWAS.Datasets
 
 # Step 2: Read data 
-phenofile  = dataset("phenotypes.csv")
-pedfile    = dataset("pedigree.csv")
-genofile   = dataset("GRM.csv")
-phenotypes = CSV.read(phenofile,DataFrame,delim = ',',header=true,missingstrings=["NA"])
+phenofile  = dataset("phenotypes.txt", dataset_name="demo_7animals")
+pedfile    = dataset("pedigree.txt", dataset_name="demo_7animals")
+genofile   = "my_GRM.csv"  # provide your own genomic relationship matrix file
+phenotypes = CSV.read(phenofile,DataFrame,delim = ',',header=true,missingstring=["NA"])
 pedigree   = get_pedigree(pedfile,separator=",",header=true);
 genotypes  = get_genotypes(genofile,separator=',',method="GBLUP",header=false);
 first(phenotypes,5)
@@ -46,9 +46,8 @@ set_random(model,"ID dam",pedigree);
 # Step 6: Run Analysis
 out=runMCMC(model,phenotypes);
 
-# Step 7: Check Accuruacy
-results    = innerjoin(out["EBV_y1"], phenotypes, on = :ID) 
-accuruacy  = cor(results[!,:EBV],results[!,:bv1])
+# Step 7: Check Results
+out["EBV_y1"]  # estimated breeding values
 ```
 
 # Multi-trait analysis
@@ -58,10 +57,10 @@ accuruacy  = cor(results[!,:EBV],results[!,:bv1])
 using JWAS,DataFrames,CSV,Statistics,JWAS.Datasets
 
 # Step 2: Read data 
-phenofile  = dataset("phenotypes.csv")
-pedfile    = dataset("pedigree.csv")
-genofile   = dataset("GRM.csv")
-phenotypes = CSV.read(phenofile,DataFrame,delim = ',',header=true,missingstrings=["NA"])
+phenofile  = dataset("phenotypes.txt", dataset_name="demo_7animals")
+pedfile    = dataset("pedigree.txt", dataset_name="demo_7animals")
+genofile   = "my_GRM.csv"  # provide your own genomic relationship matrix file
+phenotypes = CSV.read(phenofile,DataFrame,delim = ',',header=true,missingstring=["NA"])
 pedigree   = get_pedigree(pedfile,separator=",",header=true);
 genotypes  = get_genotypes(genofile,separator=',',method="GBLUP",header=false);
 first(phenotypes,5)
@@ -83,7 +82,6 @@ set_random(model,"ID dam",pedigree);
 # Step 6: Run Analysis
 out=runMCMC(model,phenotypes);
 
-# Step 7: Check Accuruacy
-results    = innerjoin(out["EBV_y3"], phenotypes, on = :ID) 
-accuruacy  = cor(results[!,:EBV],results[!,:bv3])
+# Step 7: Check Results
+out["EBV_y3"]  # estimated breeding values
 ```

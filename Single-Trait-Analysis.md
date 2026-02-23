@@ -10,9 +10,9 @@
 using JWAS,DataFrames,CSV,Statistics,JWAS.Datasets
 
 # Step 2: Read data 
-phenofile  = dataset("phenotypes.csv")
-pedfile    = dataset("pedigree.csv")
-genofile   = dataset("genotypes.csv")
+phenofile  = dataset("phenotypes.txt", dataset_name="demo_7animals")
+pedfile    = dataset("pedigree.txt", dataset_name="demo_7animals")
+genofile   = dataset("genotypes.txt", dataset_name="demo_7animals")
 phenotypes = CSV.read(phenofile,DataFrame,delim = ',',header=true,missingstring=["NA"])
 pedigree   = get_pedigree(pedfile,separator=",",header=true);
 genotypes  = get_genotypes(genofile,separator=',',method="BayesC");
@@ -32,9 +32,8 @@ set_random(model,"ID dam",pedigree);
 # Step 6: Run Analysis
 out=runMCMC(model,phenotypes);
 
-# Step 7: Check Accuracy
-results    = innerjoin(out["EBV_y1"], phenotypes, on = :ID) 
-accuracy  = cor(results[!,:EBV],results[!,:bv1])
+# Step 7: Check Results
+out["EBV_y1"]  # estimated breeding values
 ```
 
 ## Univariate Linear Additive Genetic Model
